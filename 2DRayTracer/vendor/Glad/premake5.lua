@@ -23,3 +23,10 @@ project "Glad"
 
 	filter { "system:windows", "configurations:Release" }
 		buildoptions "/MT"
+
+	filter "system:macosx"
+		includedirs 
+		{}
+
+		buildoptions { "-isystem " .. _SCRIPT_DIR .. "/include" }
+	filter {}
