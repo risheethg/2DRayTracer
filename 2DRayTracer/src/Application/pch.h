@@ -1,9 +1,9 @@
 #pragma once
 
-#include <glm/vec3.hpp>
+#include "glm/vec3.hpp"
 
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
+#include "glad/glad.h"
+#include "GLFW/glfw3.h"
 
 #include <memory> 
 #include <iostream>

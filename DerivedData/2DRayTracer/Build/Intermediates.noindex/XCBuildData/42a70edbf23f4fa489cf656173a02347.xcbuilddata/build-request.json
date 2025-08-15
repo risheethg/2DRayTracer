@@ -1,0 +1,58 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildAndRun"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "b1235af9cec1656f703c770393989a46949569a04607ec87c3a769d0f29a2d99"
+    }
+  ],
+  "containerPath" : "/Users/paripatankar/Documents/2DRayTracer/2DRayTracer.xcworkspace",
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "build",
+    "activeArchitecture" : "arm64e",
+    "activeRunDestination" : {
+      "disableOnlyActiveArch" : false,
+      "platform" : "macosx",
+      "sdk" : "macosx15.5",
+      "sdkVariant" : "macos",
+      "supportedArchitectures" : [
+        "arm64e",
+        "arm64",
+        "x86_64"
+      ],
+      "targetArchitecture" : "arm64e"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/paripatankar/Documents/2DRayTracer/DerivedData/2DRayTracer/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/paripatankar/Documents/2DRayTracer/DerivedData/2DRayTracer/Build/Products",
+      "derivedDataPath" : "/Users/paripatankar/Documents/2DRayTracer/DerivedData",
+      "indexDataStoreFolderPath" : "/Users/paripatankar/Documents/2DRayTracer/DerivedData/2DRayTracer/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/paripatankar/Documents/2DRayTracer/DerivedData/2DRayTracer/Index.noindex/PrecompiledHeaders",
+      "pchPath" : "/Users/paripatankar/Documents/2DRayTracer/DerivedData/2DRayTracer/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Debug",
+    "overrides" : {
+      "synthesized" : {
+        "table" : {
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "YES",
+          "ONLY_ACTIVE_ARCH" : "YES"
+        }
+      }
+    }
+  },
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

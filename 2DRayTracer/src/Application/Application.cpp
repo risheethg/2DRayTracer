@@ -1,4 +1,4 @@
-#include <pch.h>
+#include "pch.h"
 
 #include "Application.h"
 
@@ -20,6 +20,11 @@ void Application::Shutdown() {
 
 void Application::Run() {
 	while (m_Running) {
+        if (m_Renderer->ShouldClose()) {
+                    m_Running = false;
+                    break;
+        }
+
 		m_Renderer->Clear();
 		m_Renderer->Poll();
 	}

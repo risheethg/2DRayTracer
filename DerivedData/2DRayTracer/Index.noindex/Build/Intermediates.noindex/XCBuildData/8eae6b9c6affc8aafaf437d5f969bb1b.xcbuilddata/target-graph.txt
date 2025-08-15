@@ -1,0 +1,3 @@
+Target dependency graph (2 targets)
+Target 'Glad' in project 'Glad' (no dependencies)
+Target 'GLFW' in project 'GLFW' (no dependencies)

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+	version = "1.0">
+	<FileRef
+		location = "group:2DRayTracer/2DRayTracer.xcodeproj">
+	</FileRef>
+	<FileRef
+		location = "group:2DRayTracer/vendor/GLFW/GLFW.xcodeproj">
+	</FileRef>
+	<FileRef
+		location = "group:2DRayTracer/vendor/Glad/Glad.xcodeproj">
+	</FileRef>
+</Workspace>

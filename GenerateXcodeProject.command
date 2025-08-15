@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Navigate to the script's directory to ensure relative paths work
+cd "$(dirname "$0")"
+
+# Run premake5 to generate Xcode projects
+vendor/bins/premake/premake5 xcode4
+
+# Pause the script to see output
+echo
+read -p "Process finished. Press Enter to exit."
