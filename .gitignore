@@ -364,3 +364,50 @@ FodyWeavers.xsd
 
 bin/
 bin-int/
+
+# =========================================================
+# Xcode
+# =========================================================
+
+# Xcode user settings
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# User data
+*.xcuserdatad
+*.xcworkspace
+*.xcsettings
+
+# Derived data
+DerivedData/
+*.hmap
+
+# Build artifacts
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Carthage
+Carthage/Build/
+
+# CocoaPods
+Pods/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# Archives
+*.xcarchive
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
