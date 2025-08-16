@@ -14,7 +14,7 @@ point2 Ray::Cast(const Boundary& boundary) const {
 	double den = (boundary.a.x - boundary.b.x) * (orig.y - (orig.y + dir.y)) - (boundary.a.y - boundary.b.y) + (orig.x - (orig.x + dir.x));
 	
 	if (den == 0) {
-		return point2(nan, nan); //placeholder
+		return point2(-1.0, -1.0); //placeholder
 	}
 
 	double t = ((boundary.a.x - orig.x) * (orig.y - (orig.y + dir.y)) - (boundary.a.y - orig.y) * (orig.x - (orig.x + dir.x))) / den;
@@ -26,6 +26,6 @@ point2 Ray::Cast(const Boundary& boundary) const {
 		
 	}
 	else {
-		return point2(nan, nan); //placeholder
+		return point2(-1.0, -1.0); //placeholder
 	}
 }
