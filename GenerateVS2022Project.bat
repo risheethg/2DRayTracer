@@ -1,2 +1,2 @@
-call vendor\bins\premake\premake5.exe vs2022
+call vendor\bins\premake\Windows\premake5.exe vs2022
 PAUSE
