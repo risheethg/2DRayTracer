@@ -367,6 +367,7 @@ bin-int/
 
 *.vcxproj
 *.vcxproj.filters
+*.vcxproj.user
 
 *.sln
 
@@ -381,8 +382,10 @@ bin-int/
 
 # User data
 *.xcuserdatad
-*.xcworkspace
+*.xcworkspace/
 *.xcsettings
+
+*.xcodeproj/
 
 # Derived data
 DerivedData/
@@ -417,3 +420,4 @@ fastlane/test_output
 timeline.xctimeline
 playground.xcworkspace
 
+*.DS_Store

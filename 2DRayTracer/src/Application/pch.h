@@ -3,8 +3,8 @@
 #include <glm/vec2.hpp>
 #include <glm/glm.hpp>
 
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
+#include "glad/glad.h"
+#include "GLFW/glfw3.h"
 
 #include <memory> 
 #include <iostream>
