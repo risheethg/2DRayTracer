@@ -97,8 +97,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="src\Application\Boundary.h" />
     <ClInclude Include="src\Application\Application.h" />
+    <ClInclude Include="src\Application\Boundary.h" />
     <ClInclude Include="src\Application\Ray.h" />
     <ClInclude Include="src\Application\Renderer\Renderer.h" />
     <ClInclude Include="src\Application\pch.h" />
@@ -127,8 +127,8 @@
     <ClInclude Include="vendor\glm\glm\vector_relational.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\Application\Boundary.cpp" />
     <ClCompile Include="src\Application\Application.cpp" />
+    <ClCompile Include="src\Application\Boundary.cpp" />
     <ClCompile Include="src\Application\Ray.cpp" />
     <ClCompile Include="src\Application\Renderer\Renderer.cpp" />
     <ClCompile Include="src\Application\pch.cpp">
