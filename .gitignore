@@ -381,8 +381,10 @@ bin-int/
 
 # User data
 *.xcuserdatad
-*.xcworkspace
+*.xcworkspace/
 *.xcsettings
+
+*.xcodeproj/
 
 # Derived data
 DerivedData/
