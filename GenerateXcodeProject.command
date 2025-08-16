@@ -4,7 +4,7 @@
 cd "$(dirname "$0")"
 
 # Run premake5 to generate Xcode projects
-vendor/bins/premake/premake5 xcode4
+vendor/bins/premake/MacOS/premake5 xcode4
 
 # Pause the script to see output
 echo

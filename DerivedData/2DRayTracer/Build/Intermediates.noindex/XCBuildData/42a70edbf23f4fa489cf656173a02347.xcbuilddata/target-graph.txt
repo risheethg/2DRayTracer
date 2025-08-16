@@ -1,6 +1,0 @@
-Target dependency graph (3 targets)
-Target '2DRayTracer' in project '2DRayTracer'
-➜ Explicit dependency on target 'GLFW' in project 'GLFW'
-➜ Explicit dependency on target 'Glad' in project 'Glad'
-Target 'Glad' in project 'Glad' (no dependencies)
-Target 'GLFW' in project 'GLFW' (no dependencies)
