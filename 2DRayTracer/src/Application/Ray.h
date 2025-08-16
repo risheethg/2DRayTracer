@@ -1,22 +1,25 @@
 #pragma once
+#include "Boundary.h"
 
 class Ray
 {
 public:
 	Ray();
-	Ray(const point3& origin, const vec3& direction) : orig(origin), dir(direction) {};
+	Ray(const point2& origin, const vec2& direction) : orig(origin), dir(direction) {};
 	
 	~Ray();
 
-	const point3& Origin() const { return orig; }
-	const vec3& Direction() const { return dir; }
+	const point2& Origin() const { return orig; }
+	const vec2& Direction() const { return dir; }
 	
-	point3 At(double t) {
-		return orig + t * dir;
-	}
+	//point2 At(double t) {
+	//	return orig + t * dir;
+	//}
+
+	point2 Cast(const Boundary& boundary) const;
 
 private:
-	point3 orig;
-	vec3 dir;
+	point2 orig;
+	vec2 dir;
 };
 
