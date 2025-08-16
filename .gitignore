@@ -365,6 +365,11 @@ FodyWeavers.xsd
 bin/
 bin-int/
 
+*.vcxproj
+*.vcxproj.filters
+
+*.sln
+
 # =========================================================
 # Xcode
 # =========================================================
@@ -412,6 +417,3 @@ fastlane/test_output
 timeline.xctimeline
 playground.xcworkspace
 
-
-*.vcxproj
-*.vcxproj.filters
