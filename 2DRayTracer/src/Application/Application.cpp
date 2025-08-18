@@ -11,7 +11,10 @@ Application::~Application() {
 }
 
 void Application::Init() {
+	Log::Init();
+	LOG_INFO("Initializing Application...");
 	m_Renderer = std::make_unique<Renderer>();
+	LOG_INFO("Application Initialized Successfuly!");
 }
 
 void Application::Shutdown() {

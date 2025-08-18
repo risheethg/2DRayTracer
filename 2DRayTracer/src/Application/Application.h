@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Renderer/Renderer.h"
+#include "Core/Renderer/Renderer.h"
 
 class Application
 {

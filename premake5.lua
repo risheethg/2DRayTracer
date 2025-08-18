@@ -63,7 +63,7 @@ workspace "2DRayTracer"
         defines 
         {
             "GLFW_INCLUDE_NONE",
-            "ENGINE_ENABLE_ASSERTS"
+            "ENABLE_ASSERTS"
         }
         
         ------------------------------------------------------------
