@@ -1,13 +1,15 @@
 #pragma once
 
-#include <glm/vec2.hpp>
-#include <glm/glm.hpp>
+#include <memory> 
+#include <iostream>
+
+#include "glm/vec2.hpp"
+#include "glm/glm.hpp"
 
 #include "glad/glad.h"
 #include "GLFW/glfw3.h"
 
-#include <memory> 
-#include <iostream>
+#include "Core/Log.h"
 
 //using point3 = glm::dvec3;
 //using vec3 = glm::dvec3;
