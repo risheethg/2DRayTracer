@@ -12,7 +12,7 @@ workspace "2DRayTracer"
         architecture "arm64"
     filter {}
 
-    outputdir = "%{cfg.buildcgf}-%{cfg.system}-%{cfg.architecture}"
+    outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
     IncludeDir = {}
     IncludeDir["GLFW"] = "2DRayTracer/vendor/GLFW/include"

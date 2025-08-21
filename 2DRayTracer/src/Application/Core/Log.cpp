@@ -10,3 +10,4 @@ void Log::Init() {
 	s_Logger = spdlog::stdout_color_mt("APP");
 	s_Logger->set_level(spdlog::level::trace);
 }
+
