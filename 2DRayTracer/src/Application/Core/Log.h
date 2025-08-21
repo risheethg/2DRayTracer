@@ -21,7 +21,25 @@ private:
 #define LOG_FATAL(...)	Log::GetLogger()->fatal(__VA_ARGS__)
 
 #ifdef ENABLE_ASSERTS
-	#define ASSERT(x, ...)	{ if(!x) { LOG_ERROR("Assertion Failed {0}", __VA_ARGS__); __debugbreak();} }
+
+    #if defined(_MSC_VER)
+        #define DEBUG_BREAK() __debugbreak()
+    #elif defined(__APPLE__) || defined(__clang__)
+        #include <signal.h>
+        #define DEBUG_BREAK() __builtin_debugtrap()
+    #elif defined(__GNUC__)
+        #define DEBUG_BREAK() __builtin_trap()
+   #else
+        #define DEBUG_BREAK() raise(SIGTRAP)
+    #endif
+
+    #define ASSERT(x, ...) do { \
+        if (!(x)) { \
+            LOG_ERROR("Assertion Failed: " __VA_ARGS__); \
+            DEBUG_BREAK(); \
+        } \
+    } while (0)
+
 #else
-	#define ASSERT(x, ...)
+    #define ASSERT(x, ...)
 #endif
