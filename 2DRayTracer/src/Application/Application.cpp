@@ -13,8 +13,7 @@ Application::~Application() {
 void Application::Init() {
 	Log::Init();
 	LOG_INFO("Initializing Application...");
-	m_Renderer = std::make_unique<Renderer>();
-	LOG_INFO("Application Initialized Successfuly!");
+	m_Window = std::make_unique<Window>();
 }
 
 void Application::Shutdown() {
@@ -23,11 +22,6 @@ void Application::Shutdown() {
 
 void Application::Run() {
 	while (m_Running) {
-        if (m_Renderer->ShouldClose()) {
-			m_Running = false;
-			break;
-        }
-		m_Renderer->Clear();
-		m_Renderer->Poll();
+		m_Window->OnUpdate();
 	}
 }
