@@ -1,6 +1,8 @@
 #pragma once
 
-//#include "Events/Event.h>
+#include "Application/Core/Events/Event.h"
+#include "Application/Core/Events/MouseEvent.h"
+#include "Application/Core/Events/ApplicationEvent.h"
 
 struct WindowProperties {
 	std::string Title;
@@ -19,7 +21,7 @@ public:
 	Window(const WindowProperties& windowProps = WindowProperties());
 	~Window();
 
-	using EventCallbackFn = std::function<void(/*Event&*/)>;
+	using EventCallbackFn = std::function<void(Event&)>;
 
 	void OnUpdate();
 

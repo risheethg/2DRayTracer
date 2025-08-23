@@ -1,9 +1,25 @@
 #pragma once
 
-#include <memory> 
 #include <iostream>
-#include <string>
+#include <memory>
+#include <utility>
+#include <algorithm>
 #include <functional>
+
+
+#include <string>
+#include <sstream>
+#include <fstream>
+#include <math.h>
+#include <vector>
+#include <unordered_map>
+#include <unordered_set>
+
+#include <chrono>
+#include <thread>
+#include <random>
+#include <ctime>
+#include <cstdint>
 
 #include "glm/vec2.hpp"
 #include "glm/glm.hpp"

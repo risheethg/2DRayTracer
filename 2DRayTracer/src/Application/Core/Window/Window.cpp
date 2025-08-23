@@ -12,7 +12,7 @@ Window::~Window() {
 }
 
 void Window::Init(const WindowProperties& windowProps) {
-	LOG_INFO("Creating a window...");
+	LOG_INFO("Creating a window with properties : {0} {1} {2}", windowProps.Width, windowProps.Height, windowProps.Title);
 	m_Data.Title = windowProps.Title;
 	m_Data.Width = windowProps.Width;
 	m_Data.Height = windowProps.Height;
@@ -32,15 +32,54 @@ void Window::Init(const WindowProperties& windowProps) {
 
 	m_Window = glfwCreateWindow(m_Data.Width, m_Data.Height, m_Data.Title.c_str(), nullptr, nullptr);
 	glfwMakeContextCurrent(m_Window);
+	glfwSetWindowUserPointer(m_Window, &m_Data);
 
 	int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
 	ASSERT(status, "Failed to initialize GLAD!");
 
 	LOG_INFO("Window Created Successfuly!");
+
+	glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window) {
+			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+			WindowCloseEvent e;
+			data.EventCallback(e);
+		});
+
+	glfwSetCursorPosCallback(m_Window, [](GLFWwindow* window, double xPos, double yPos) {
+			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+			MouseMovedEvent e((int)xPos, (int)yPos);
+			data.EventCallback(e);
+		});
+
+	glfwSetMouseButtonCallback(m_Window, [](GLFWwindow* window, int button, int action, int mods) {
+			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+			switch (action) {
+			case GLFW_PRESS: 
+				{
+					MouseButtonPressedEvent e(button);
+					data.EventCallback(e);
+					break;
+				}
+			case GLFW_RELEASE: 
+				{
+					MouseButtonReleasedEvent e(button);
+					data.EventCallback(e);
+					break;
+				}
+			}
+		});
+
+	glfwSetScrollCallback(m_Window, [](GLFWwindow* window, double xoffset, double yoffset) {
+		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+		MouseScrolledEvent e(xoffset, yoffset);
+		data.EventCallback(e);
+	});
+
 }
 
 void Window::Shutdown() {
 	glfwDestroyWindow(m_Window);
+	glfwTerminate();
 }
 
 void Window::OnUpdate() {

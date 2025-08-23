@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Application/Core/Events/Event.h"
+
 class Layer {
 public:
 	Layer(const std::string& name = "Layer");
@@ -7,7 +9,7 @@ public:
 	
 	virtual void OnAttach();
 	virtual void OnUpdate();
-	//virtual void OnEvent(Event& event);
+	virtual void OnEvent(Event& event);
 
 	inline const std::string& GetDebugName() const { return m_DebugName; }
 protected:

@@ -16,5 +16,8 @@ void Layer::OnAttach() {
 
 void Layer::OnUpdate() {
 
+}
+
+void Layer::OnEvent(Event& event) {
 
 }
