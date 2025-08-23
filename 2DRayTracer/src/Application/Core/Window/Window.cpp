@@ -44,11 +44,6 @@ void Window::Shutdown() {
 }
 
 void Window::OnUpdate() {
-	///////////////////////
-	//// Temp OpenGL Commands
-	glClearColor(0.5f, 0.7f, 0.5f, 1.0f);
-	glClear(GL_COLOR_BUFFER_BIT);
-	///////////////////////
 	glfwPollEvents();
 	glfwSwapBuffers(m_Window);
 }
