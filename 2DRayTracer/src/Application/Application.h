@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Core/Window/Window.h"
+#include "Core/Layers/Layer.h"
+#include "Core/Layers/LayerStack.h"
 
 class Application
 {
@@ -16,4 +18,6 @@ private:
 	bool m_Running = true;
 
 	std::unique_ptr<Window> m_Window;
+
+	LayerStack m_LayerStack;
 };
