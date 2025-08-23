@@ -98,19 +98,29 @@ workspace "2DRayTracer"
 
             includedirs {
                 "%{prj.name}/vendor/Glad/include",
-                "/opt/homebrew/Cellar/glfw/3.4/include"
+                "/opt/homebrew/Cellar/glfw/3.4/include",
+                "/opt/homebrew/include"
             }
-            libdirs { "/opt/homebrew/Cellar/glfw/3.4/lib" }
+            sysincludedirs { "/opt/homebrew/include" } 
+            buildoptions { "-I/opt/homebrew/include" }
+            
+            libdirs { "/opt/homebrew/lib" }
 
             links {
                 "Cocoa.framework",
                 "IOKit.framework",
                 "OpenGL.framework",
-                "CoreVideo.framework"
+                "CoreVideo.framework",
+                "spdlog",   -- link spdlog
+                "fmt" 
             }
 
             xcodebuildsettings { 
-                GENERATE_INFOPLIST_FILE = "YES" 
+                GENERATE_INFOPLIST_FILE = "YES",
+                HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
+                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include",
+                LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
+                ALWAYS_SEARCH_USER_PATHS = "NO"
             }
 
         filter { "system:macosx", "configurations:Debug" }

@@ -30,7 +30,7 @@ enum EventCategory
 //The Macro events used in other class so that we dont need to call them each time
 //static: so that we dont need any instance of event class type
 //virtual: so that a particular event or pointer to event returns the type it is (mainly used in dispatcher)
-#define EVENT_CLASS_TYPE(type) static EventType GetStaticType() { return EventType::##type; }\
+#define EVENT_CLASS_TYPE(type) static EventType GetStaticType() { return EventType::type; }\
                                 virtual EventType GetEventType() const override { return GetStaticType(); }\
                                 virtual const char* GetName() const override { return #type; }
 
