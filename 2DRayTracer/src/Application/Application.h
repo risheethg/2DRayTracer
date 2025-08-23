@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Core/Renderer/Renderer.h"
+#include "Core/Window/Window.h"
 
 class Application
 {
@@ -15,5 +15,5 @@ public:
 private:
 	bool m_Running = true;
 
-	std::unique_ptr<Renderer> m_Renderer;
+	std::unique_ptr<Window> m_Window;
 };
