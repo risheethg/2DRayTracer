@@ -18,6 +18,7 @@ workspace "2DRayTracer"
     IncludeDir["GLFW"] = "2DRayTracer/vendor/GLFW/include"
     IncludeDir["Glad"] = "2DRayTracer/vendor/Glad/include"
     IncludeDir["glm"]  = "2DRayTracer/vendor/glm"
+    IncludeDir["ImGui"]  = "2DRayTracer/vendor/imgui"
 
     include "2DRayTracer/vendor/Glad"
 
@@ -40,6 +41,8 @@ workspace "2DRayTracer"
         {
             "%{prj.name}/src/**.h",
             "%{prj.name}/src/**.cpp",
+            "%{prj.name}/Application/**.h",
+            "%{prj.name}/Application/**.cpp",
             "%{prj.name}/vendor/glm/glm/*.hpp",
             "%{prj.name}/vendor/glm/glm/*.inl"
         }
@@ -51,13 +54,15 @@ workspace "2DRayTracer"
             "%{prj.name}/vendor/spdlog/include",
             "%{IncludeDir.GLFW}",
             "%{IncludeDir.Glad}",
-            "%{IncludeDir.glm}"
+            "%{IncludeDir.glm}",
+            "%{IncludeDir.ImGui}"
         }
         
         links 
         {
             "Glad",
-            "GLFW"
+            "GLFW",
+            "ImGui",
         }
         
         defines 
@@ -76,6 +81,8 @@ workspace "2DRayTracer"
             -- PCH (Windows style)
             pchheader "pch.h"
             pchsource "2DRayTracer/src/Application/pch.cpp"
+
+            include "2DRayTracer/vendor/imgui"
 
         filter { "system:windows", "configurations:Debug" }
             defines "RT_DEBUG"
