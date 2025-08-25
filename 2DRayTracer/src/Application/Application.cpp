@@ -1,8 +1,11 @@
 #include "pch.h"
 
 #include "Application.h"
+#include "Application/Core/Layers/ImGuiLayer/ImGuiLayer.h"
 
 #define BIND_EVENT_FN(x) std::bind(&Application::x, this, std::placeholders::_1)
+
+Application* Application::s_Application = nullptr;
 
 Application::Application() {
 	Init();
@@ -13,14 +16,22 @@ Application::~Application() {
 }
 
 void Application::Init() {
+	s_Application = this;
+	ASSERT(s_Application, "Application already exists!");
 	Log::Init();
 	LOG_WARN("Initializing Application...");
 	m_Window = std::make_unique<Window>();
 	m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
+
+	//ImGuiLayer
+	m_LayerStack.PushOverlay(new ImGuiLayer("ImGuiLayer"));
+	for (Layer* layer : m_LayerStack)
+		layer->OnAttach();
 }
 
 void Application::Shutdown() {
-
+	for (Layer* layer : m_LayerStack)
+		layer->OnDetach();
 }
 
 void Application::Run() {
@@ -50,5 +61,11 @@ void Application::OnEvent(Event& event)
 
 bool Application::OnCloseEvent(WindowCloseEvent& event) {
 	m_Running = false;
+	return true;
+}
+
+bool Application::OnWindowResizeEvent(WindowResizeEvent& event) {
+	GetWindow()->SetWidth(event.GetWidth());
+	GetWindow()->SetHeight(event.GetHeight());
 	return true;
 }

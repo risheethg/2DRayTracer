@@ -44,7 +44,10 @@ workspace "2DRayTracer"
             "%{prj.name}/Application/**.h",
             "%{prj.name}/Application/**.cpp",
             "%{prj.name}/vendor/glm/glm/*.hpp",
-            "%{prj.name}/vendor/glm/glm/*.inl"
+            "%{prj.name}/vendor/glm/glm/*.inl",
+            "%{prj.name}/vendor/imgui/*.cpp",
+            "%{prj.name}/vendor/imgui/backends/imgui_impl_glfw.cpp",
+            "%{prj.name}/vendor/imgui/backends/imgui_impl_opengl3.cpp"
         }
 
         includedirs
@@ -62,13 +65,13 @@ workspace "2DRayTracer"
         {
             "Glad",
             "GLFW",
-            "ImGui",
+            --"ImGui",
         }
         
         defines 
         {
-            "GLFW_INCLUDE_NONE",
-            "ENABLE_ASSERTS"
+            "ENABLE_ASSERTS",
+            "GLFW_INCLUDE_NONE"
         }
         
         ------------------------------------------------------------
@@ -82,7 +85,7 @@ workspace "2DRayTracer"
             pchheader "pch.h"
             pchsource "2DRayTracer/src/Application/pch.cpp"
 
-            include "2DRayTracer/vendor/imgui"
+           -- include "2DRayTracer/vendor/imgui"
 
         filter { "system:windows", "configurations:Debug" }
             defines "RT_DEBUG"
