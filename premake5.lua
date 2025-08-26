@@ -65,7 +65,6 @@ workspace "2DRayTracer"
         {
             "Glad",
             "GLFW",
-            --"ImGui",
         }
         
         defines 
@@ -107,6 +106,7 @@ workspace "2DRayTracer"
             pchsource "src/Application/pch.cpp"
 
             includedirs {
+                "%{prj.name}/vendor/imgui",
                 "%{prj.name}/vendor/Glad/include",
                 "/opt/homebrew/Cellar/glfw/3.4/include",
                 "/opt/homebrew/include"
@@ -128,7 +128,7 @@ workspace "2DRayTracer"
             xcodebuildsettings { 
                 GENERATE_INFOPLIST_FILE = "YES",
                 HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
-                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include",
+                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
                 LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
                 ALWAYS_SEARCH_USER_PATHS = "NO"
             }
