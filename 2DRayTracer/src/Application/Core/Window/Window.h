@@ -25,8 +25,12 @@ public:
 
 	void OnUpdate();
 
+	inline GLFWwindow* GetGLFWWindow() const { return m_Window; }
+
 	inline unsigned int GetWidth() const { return m_Width; }
 	inline unsigned int GetHeight() const { return m_Height; }
+	inline void SetWidth(int width) { m_Width = (unsigned int)width; }
+	inline void SetHeight(int height) { m_Height = (unsigned int)height; }
 
 	inline void SetEventCallback(const EventCallbackFn& callback) { m_Data.EventCallback = callback; }
 private:

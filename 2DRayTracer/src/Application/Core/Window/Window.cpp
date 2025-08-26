@@ -43,13 +43,13 @@ void Window::Init(const WindowProperties& windowProps) {
 			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 			WindowCloseEvent e;
 			data.EventCallback(e);
-		});
+	});
 
 	glfwSetCursorPosCallback(m_Window, [](GLFWwindow* window, double xPos, double yPos) {
 			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 			MouseMovedEvent e((int)xPos, (int)yPos);
 			data.EventCallback(e);
-		});
+	});
 
 	glfwSetMouseButtonCallback(m_Window, [](GLFWwindow* window, int button, int action, int mods) {
 			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
@@ -67,7 +67,7 @@ void Window::Init(const WindowProperties& windowProps) {
 					break;
 				}
 			}
-		});
+	});
 
 	glfwSetScrollCallback(m_Window, [](GLFWwindow* window, double xoffset, double yoffset) {
 		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
@@ -75,6 +75,11 @@ void Window::Init(const WindowProperties& windowProps) {
 		data.EventCallback(e);
 	});
 
+	glfwSetWindowSizeCallback(m_Window, [](GLFWwindow* window, int width, int height) {
+		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+		WindowResizeEvent e(width, height);
+		data.EventCallback(e);
+	});
 }
 
 void Window::Shutdown() {

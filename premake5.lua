@@ -18,6 +18,7 @@ workspace "2DRayTracer"
     IncludeDir["GLFW"] = "2DRayTracer/vendor/GLFW/include"
     IncludeDir["Glad"] = "2DRayTracer/vendor/Glad/include"
     IncludeDir["glm"]  = "2DRayTracer/vendor/glm"
+    IncludeDir["ImGui"]  = "2DRayTracer/vendor/imgui"
 
     include "2DRayTracer/vendor/Glad"
 
@@ -40,8 +41,13 @@ workspace "2DRayTracer"
         {
             "%{prj.name}/src/**.h",
             "%{prj.name}/src/**.cpp",
+            "%{prj.name}/Application/**.h",
+            "%{prj.name}/Application/**.cpp",
             "%{prj.name}/vendor/glm/glm/*.hpp",
-            "%{prj.name}/vendor/glm/glm/*.inl"
+            "%{prj.name}/vendor/glm/glm/*.inl",
+            "%{prj.name}/vendor/imgui/*.cpp",
+            "%{prj.name}/vendor/imgui/backends/imgui_impl_glfw.cpp",
+            "%{prj.name}/vendor/imgui/backends/imgui_impl_opengl3.cpp"
         }
 
         includedirs
@@ -51,19 +57,20 @@ workspace "2DRayTracer"
             "%{prj.name}/vendor/spdlog/include",
             "%{IncludeDir.GLFW}",
             "%{IncludeDir.Glad}",
-            "%{IncludeDir.glm}"
+            "%{IncludeDir.glm}",
+            "%{IncludeDir.ImGui}"
         }
         
         links 
         {
             "Glad",
-            "GLFW"
+            "GLFW",
         }
         
         defines 
         {
-            "GLFW_INCLUDE_NONE",
-            "ENABLE_ASSERTS"
+            "ENABLE_ASSERTS",
+            "GLFW_INCLUDE_NONE"
         }
         
         ------------------------------------------------------------
@@ -76,6 +83,8 @@ workspace "2DRayTracer"
             -- PCH (Windows style)
             pchheader "pch.h"
             pchsource "2DRayTracer/src/Application/pch.cpp"
+
+           -- include "2DRayTracer/vendor/imgui"
 
         filter { "system:windows", "configurations:Debug" }
             defines "RT_DEBUG"
@@ -97,6 +106,7 @@ workspace "2DRayTracer"
             pchsource "src/Application/pch.cpp"
 
             includedirs {
+                "%{prj.name}/vendor/imgui",
                 "%{prj.name}/vendor/Glad/include",
                 "/opt/homebrew/Cellar/glfw/3.4/include",
                 "/opt/homebrew/include"
@@ -118,7 +128,7 @@ workspace "2DRayTracer"
             xcodebuildsettings { 
                 GENERATE_INFOPLIST_FILE = "YES",
                 HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
-                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include",
+                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
                 LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
                 ALWAYS_SEARCH_USER_PATHS = "NO"
             }
