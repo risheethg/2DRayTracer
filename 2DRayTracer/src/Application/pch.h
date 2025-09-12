@@ -21,11 +21,11 @@
 #include <ctime>
 #include <cstdint>
 
-#include "glm/vec2.hpp"
-#include "glm/glm.hpp"
-
 #include "glad/glad.h"
 #include "GLFW/glfw3.h"
+
+#include "glm/vec2.hpp"
+#include "glm/glm.hpp"
 
 #include "Core/Log.h"
 

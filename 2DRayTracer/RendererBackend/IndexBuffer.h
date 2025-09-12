@@ -1,4 +1,5 @@
-//
+#pragma once
+
 //  IndexBuffer.h
 //  2DRayTracer
 //

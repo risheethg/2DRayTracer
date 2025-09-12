@@ -24,7 +24,7 @@ void VertexArray::Unbind() const{
     glBindVertexArray(0);
 }
 
-void VertexArray::AddVertexBuffer(const int &, int index, int count, GLenum type, bool normalized, int stride, const void *offset){
+void VertexArray::AddVertexBuffer(const VertexBuffer&, int index, int count, GLenum type, bool normalized, int stride, const void* offset){
     Bind();
     //vb.Bind();
     glEnableVertexAttribArray(index);

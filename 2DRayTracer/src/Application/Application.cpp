@@ -5,6 +5,15 @@
 
 #define BIND_EVENT_FN(x) std::bind(&Application::x, this, std::placeholders::_1)
 
+///TEMP
+float vertices[] = {
+        -0.5f, -0.5f, 0.0f, // Bottom-left
+         0.5f, -0.5f, 0.0f, // Bottom-right
+         0.0f,  0.5f, 0.0f  // Top
+};
+///
+
+
 Application* Application::s_Application = nullptr;
 
 Application::Application() {
@@ -41,8 +50,9 @@ void Application::Run() {
 		glClearColor(0.5f, 0.7f, 0.5f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		///////////////////////
-		for (Layer* layer : m_LayerStack)
-			layer->OnUpdate();
+        for (Layer* layer : m_LayerStack)
+        layer->OnUpdate();
+        m_Renderer.DrawTriangle(vertices, sizeof(vertices));
 		m_Window->OnUpdate();
 	}
 }

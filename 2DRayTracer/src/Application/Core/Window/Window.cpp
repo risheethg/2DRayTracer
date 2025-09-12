@@ -36,7 +36,10 @@ void Window::Init(const WindowProperties& windowProps) {
 
 	int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
 	ASSERT(status, "Failed to initialize GLAD!");
-
+    LOG_INFO("OpenGL Vendor: {0}", (const char*)glGetString(GL_VENDOR));
+    LOG_INFO("OpenGL Renderer: {0}", (const char*)glGetString(GL_RENDERER));
+    LOG_INFO("OpenGL Version String: {0}", (const char*)glGetString(GL_VERSION));
+    LOG_INFO("GLSL Version String: {0}", (const char*)glGetString(GL_SHADING_LANGUAGE_VERSION));
 	LOG_INFO("Window Created Successfuly!");
 
 	glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window) {

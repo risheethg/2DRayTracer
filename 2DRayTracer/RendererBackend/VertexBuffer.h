@@ -1,4 +1,4 @@
-//
+#pragma once
 //  VertexBuffer.h
 //  2DRayTracer
 //

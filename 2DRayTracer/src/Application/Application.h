@@ -6,6 +6,7 @@
 #include "Core/Events/Event.h"
 #include "Core/Events/ApplicationEvent.h"
 #include "Core/Events/MouseEvent.h"
+#include "Core/Renderer/Renderer.h"
 
 class Application
 {
@@ -23,6 +24,8 @@ public:
 
 	bool OnCloseEvent(WindowCloseEvent& event);
 	bool OnWindowResizeEvent(WindowResizeEvent& event);
+    
+    Renderer m_Renderer;
 private:
 	bool m_Running = true;
 
