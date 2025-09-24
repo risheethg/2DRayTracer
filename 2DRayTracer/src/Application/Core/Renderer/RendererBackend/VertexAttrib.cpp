@@ -4,7 +4,7 @@
 //
 //  Created by Pari Patankar on 10/09/25.
 //
-
+#include "pch.h"
 #include "VertexAttrib.h"
 
 VertexArray::VertexArray(){

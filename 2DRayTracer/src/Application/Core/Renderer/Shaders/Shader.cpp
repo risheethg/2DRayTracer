@@ -4,7 +4,7 @@
 //
 //  Created by Pari Patankar on 12/09/25.
 //
-
+#include "pch.h"
 #include "Shader.h"
 #include "glm/gtc/type_ptr.hpp"
 

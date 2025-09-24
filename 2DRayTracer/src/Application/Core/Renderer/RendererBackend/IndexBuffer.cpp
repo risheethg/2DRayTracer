@@ -4,6 +4,7 @@
 //
 //  Created by Pari Patankar on 09/09/25.
 //
+#include "pch.h"
 #include "IndexBuffer.h"
 
 IndexBuffer::IndexBuffer(const void* data, unsigned int count) : m_count(count) {

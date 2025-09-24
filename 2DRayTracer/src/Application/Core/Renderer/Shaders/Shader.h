@@ -4,7 +4,7 @@
 //
 //  Created by Pari Patankar on 12/09/25.
 //
-#include "glm.hpp"
+#include "glm/glm.hpp"
 
 struct ShaderSource{
     std::string VertexSource;

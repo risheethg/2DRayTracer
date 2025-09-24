@@ -4,7 +4,7 @@
 //
 //  Created by Pari Patankar on 09/09/25.
 //
-
+#include "pch.h"
 #include "VertexBuffer.h"
 
 VertexBuffer::VertexBuffer(const void* data, unsigned int size) {

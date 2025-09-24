@@ -1,11 +1,11 @@
 #pragma once
 
-#include "glm.hpp"
+#include "glm/glm.hpp"
 
-#include "VertexBuffer.h"
-#include "IndexBuffer.h"
-#include "VertexAttrib.h"
-#include "Shader.h"
+#include "RendererBackend/VertexBuffer.h"
+#include "RendererBackend/IndexBuffer.h"
+#include "RendererBackend/VertexAttrib.h"
+#include "Shaders/Shader.h"
 
 
 class Renderer
