@@ -54,7 +54,8 @@ workspace "2DRayTracer"
         includedirs
         {
             "%{prj.name}/src",
-            "%{prj.name}/src/Game",
+            "%{prj.name}/res",
+            "%{prj.name}/src/Application",
             "%{IncludeDir.spdlog}",
             "%{IncludeDir.GLFW}",
             "%{IncludeDir.Glad}",
@@ -75,6 +76,10 @@ workspace "2DRayTracer"
             "BUILD_DLL"
         }
         
+        postbuildcommands
+        {
+            "{COPY} \"%{cfg.buildtarget.abspath}\" \"../bin/" ..outputdir.. "/Sandbox/\""
+        }
         ------------------------------------------------------------
         --Windows Specific 
         filter "system:windows"
@@ -130,7 +135,7 @@ workspace "2DRayTracer"
             xcodebuildsettings { 
                 GENERATE_INFOPLIST_FILE = "YES",
                 HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
-                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
+                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Application vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
                 LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
                 ALWAYS_SEARCH_USER_PATHS = "NO"
             }
@@ -185,6 +190,11 @@ workspace "2DRayTracer"
             defines { "_CRT_SECURE_NO_WARNINGS" }
             includedirs { "%{IncludeDir.GLFW}" }
 
+            links 
+            {
+                "2DRayTracer"
+            }
+
         filter { "system:windows", "configurations:Debug" }
             defines "RT_DEBUG"
             buildoptions "/MDd"
@@ -202,14 +212,15 @@ workspace "2DRayTracer"
 
             libdirs { "/opt/homebrew/lib" }
 
-            links {
+            links 
+            {
                 "2DRayTracer" 
             }
 
             xcodebuildsettings { 
                 GENERATE_INFOPLIST_FILE = "YES",
                 HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
-                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
+                USER_HEADER_SEARCH_PATHS = "$(inherited) src vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
                 LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
                 ALWAYS_SEARCH_USER_PATHS = "NO"
             }

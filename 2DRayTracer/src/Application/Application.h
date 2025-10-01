@@ -1,7 +1,5 @@
 #pragma once
 
-#include "Core/Defines.h"
-
 #include "Core/Window/Window.h"
 #include "Core/Layers/Layer.h"
 #include "Core/Layers/LayerStack.h"
@@ -12,6 +10,8 @@
 
 class RT_API Application
 {
+	
+
 public:
 	Application();
 	virtual ~Application();
@@ -23,17 +23,14 @@ public:
 
 	void Run();
 	void OnEvent(Event& event);
+	void PushOverlay(Layer* overlay);
+	void PushLayer(Layer* layer);
 
 	bool OnCloseEvent(WindowCloseEvent& event);
 	bool OnWindowResizeEvent(WindowResizeEvent& event);
-    
-    Renderer m_Renderer;
 private:
-	bool m_Running = true;
-
-	std::unique_ptr<Window> m_Window;
-
 	LayerStack m_LayerStack;
-
+	bool m_Running = true;
+	std::unique_ptr<Window> m_Window;
 	static Application* s_Application;
 };

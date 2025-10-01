@@ -2,7 +2,7 @@
 
 #include "../Layer.h"
 
-class ImGuiLayer : public Layer
+class RT_API ImGuiLayer : public Layer
 {
 public:
 	ImGuiLayer(const std::string& name);

@@ -8,7 +8,7 @@
 #include "Shaders/Shader.h"
 
 
-class Renderer
+class RT_API Renderer
 {
 public:
 	Renderer();

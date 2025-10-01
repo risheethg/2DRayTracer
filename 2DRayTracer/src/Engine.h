@@ -6,7 +6,7 @@
 #include "Application/EntryPoint.h"
 ///////////////////////////////////////
 
-#include "Application/Core/Defines.h"
+#include "Application/Core/Log.h"
 
 #include "Application/Core/Events/ApplicationEvent.h"
 #include "Application/Core/Events/MouseEvent.h"

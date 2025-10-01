@@ -52,10 +52,6 @@ ShaderSource Shader::ParseShader(const std::string& filepath)
         }
     }
 
-    // Add these lines to confirm the output
-    LOG_INFO("Parsed Vertex Shader:\n{0}", ss[0].str());
-    LOG_INFO("Parsed Fragment Shader:\n{0}", ss[1].str());
-
     return { ss[0].str(), ss[1].str() };
 }
 
@@ -71,7 +67,7 @@ unsigned int Shader::CompileShader(unsigned int type, const std::string& source)
     glGetShaderiv(id, GL_COMPILE_STATUS, &status);
     if (status == GL_FALSE)
     {
-        LOG_ERROR("Failed to compile {0} shader!", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment");
+        LOG_CORE_ERROR("Failed to compile {0} shader!", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment");
 
         int length; // No need for 'num'
         glGetShaderiv(id, GL_INFO_LOG_LENGTH, &length);
@@ -79,9 +75,9 @@ unsigned int Shader::CompileShader(unsigned int type, const std::string& source)
         if (length > 0) {
             char* log = (char*)alloca(sizeof(char) * length);
             glGetShaderInfoLog(id, length, NULL, log); // Pass NULL for length to glGetShaderInfoLog
-            LOG_ERROR("{0} Shader Error Log : {1}\n", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment", log);
+            LOG_CORE_ERROR("{0} Shader Error Log : {1}\n", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment", log);
         } else {
-            LOG_ERROR("{0} Shader Error Log: (No info log available)\n", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment");
+            LOG_CORE_ERROR("{0} Shader Error Log: (No info log available)\n", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment");
         }
 
         glDeleteShader(id); // <--- CORRECTED: Delete the SHADER object, not a program
@@ -97,7 +93,7 @@ unsigned int Shader::CreateShader(const std::string& vertexShader, const std::st
     unsigned int fs = CompileShader(GL_FRAGMENT_SHADER, fragmentShader);
 
     if (vs == 0 || fs == 0) { // If either shader failed to compile
-        LOG_ERROR("One or both shaders failed to compile. Not linking program.");
+        LOG_CORE_ERROR("One or both shaders failed to compile. Not linking program.");
         glDeleteProgram(programID); // Delete the program object
         if (vs != 0) glDeleteShader(vs); // Clean up any successfully compiled shader
         if (fs != 0) glDeleteShader(fs);
@@ -111,15 +107,15 @@ unsigned int Shader::CreateShader(const std::string& vertexShader, const std::st
     int linkStatus;
     glGetProgramiv(programID, GL_LINK_STATUS, &linkStatus);
     if (linkStatus == GL_FALSE) {
-        LOG_ERROR("Shader program linking FAILED!");
+        LOG_CORE_ERROR("Shader program linking FAILED!");
         int length;
         glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &length);
         if (length > 0) {
             char* message = (char*)alloca(length * sizeof(char));
             glGetProgramInfoLog(programID, length, NULL, message);
-            LOG_ERROR("Program Link Error Log: {0}", message);
+            LOG_CORE_ERROR("Program Link Error Log: {0}", message);
         } else {
-            LOG_ERROR("Program Link Error Log: (No info log available)\n");
+            LOG_CORE_ERROR("Program Link Error Log: (No info log available)\n");
         }
         glDeleteProgram(programID);
         glDeleteShader(vs);
@@ -131,15 +127,15 @@ unsigned int Shader::CreateShader(const std::string& vertexShader, const std::st
     int validateStatus;
     glGetProgramiv(programID, GL_VALIDATE_STATUS, &validateStatus);
     if (validateStatus == GL_FALSE) {
-        LOG_ERROR("Shader program validation FAILED!");
+        LOG_CORE_ERROR("Shader program validation FAILED!");
         int length;
         glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &length);
         if (length > 0) {
             char* message = (char*)alloca(length * sizeof(char));
             glGetProgramInfoLog(programID, length, NULL, message);
-            LOG_ERROR("Program Validation Error Log: {0}", message);
+            LOG_CORE_ERROR("Program Validation Error Log: {0}", message);
         } else {
-            LOG_ERROR("Program Validation Error Log: (No info log available)\n");
+            LOG_CORE_ERROR("Program Validation Error Log: (No info log available)\n");
         }
         // Note: Validation failure isn't always fatal, but it's a strong hint of issues.
         // For now, let's still return the programID, but be aware.
