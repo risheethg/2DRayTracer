@@ -26,9 +26,12 @@ void Renderer::DrawTriangle(float* vertices, unsigned int dataSize) {
     glGenBuffers(1, &vbo);
     glGenVertexArrays(1, &vao); 
 
-    // Make sure your Shader constructor actually works and logs errors
-    Shader shader("C:/Dev/2DRayTracer/2DRayTracer/res/shaders/shader.glsl"); // Assuming this constructor loads, compiles, links, and has error checking
-
+#if defined(_MSC_VER)
+    Shader shader("C:/Dev/2DRayTracer/2DRayTracer/res/shaders/shader.glsl");
+#elif defined(__APPLE__)
+    /// POPO! Change it to what it is on your laptop 
+    /// Shader shader("2DRayTracer/2DRayTracer/res/shaders/shader.glsl");
+#endif
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, dataSize, vertices, GL_STATIC_DRAW); 
