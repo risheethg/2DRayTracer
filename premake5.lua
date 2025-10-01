@@ -80,6 +80,8 @@ workspace "2DRayTracer"
         {
             "{COPY} \"%{cfg.buildtarget.abspath}\" \"../bin/" ..outputdir.. "/Sandbox/\""
         }
+
+        debugdir "%{wks.location}"
         ------------------------------------------------------------
         --Windows Specific 
         filter "system:windows"
