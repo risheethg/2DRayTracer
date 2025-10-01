@@ -1,6 +1,6 @@
 workspace "2DRayTracer"
     architecture "x64"
-    startproject "2DRayTracer"
+    startproject "Sandbox"
 
     configurations 
     {
@@ -19,6 +19,7 @@ workspace "2DRayTracer"
     IncludeDir["Glad"] = "2DRayTracer/vendor/Glad/include"
     IncludeDir["glm"]  = "2DRayTracer/vendor/glm"
     IncludeDir["ImGui"]  = "2DRayTracer/vendor/imgui"
+    IncludeDir["spdlog"] = "2DRayTracer/vendor/spdlog/include"
 
     include "2DRayTracer/vendor/Glad"
 
@@ -29,7 +30,7 @@ workspace "2DRayTracer"
     -- Main Project
     project "2DRayTracer"
         location "2DRayTracer"
-        kind "ConsoleApp"
+        kind "SharedLib"
         language "C++"
         cppdialect "C++20"
         staticruntime "Off"
@@ -53,8 +54,9 @@ workspace "2DRayTracer"
         includedirs
         {
             "%{prj.name}/src",
-            "%{prj.name}/src/Game",
-            "%{prj.name}/vendor/spdlog/include",
+            "%{prj.name}/res",
+            "%{prj.name}/src/Application",
+            "%{IncludeDir.spdlog}",
             "%{IncludeDir.GLFW}",
             "%{IncludeDir.Glad}",
             "%{IncludeDir.glm}",
@@ -70,9 +72,14 @@ workspace "2DRayTracer"
         defines 
         {
             "ENABLE_ASSERTS",
-            "GLFW_INCLUDE_NONE"
+            "GLFW_INCLUDE_NONE",
+            "BUILD_DLL"
         }
         
+        postbuildcommands
+        {
+            "{COPY} \"%{cfg.buildtarget.abspath}\" \"../bin/" ..outputdir.. "/Sandbox/\""
+        }
         ------------------------------------------------------------
         --Windows Specific 
         filter "system:windows"
@@ -128,7 +135,7 @@ workspace "2DRayTracer"
             xcodebuildsettings { 
                 GENERATE_INFOPLIST_FILE = "YES",
                 HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
-                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Game vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
+                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Application vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
                 LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
                 ALWAYS_SEARCH_USER_PATHS = "NO"
             }
@@ -142,3 +149,89 @@ workspace "2DRayTracer"
             defines "RT_RELEASE"
             runtime "Release"
             optimize "On"
+
+    project "Sandbox"
+        location "Sandbox"
+        architecture "x64"
+        kind "ConsoleApp"
+        language "C++"
+        cppdialect "C++20"
+        staticruntime "Off"
+
+        targetdir("bin/" ..outputdir.. "/%{prj.name}")
+        objdir("bin-int/" ..outputdir.. "%/{prj.name}")
+
+        files 
+        {
+            "%{prj.name}/src/**.h",
+            "%{prj.name}/src/**.cpp",
+        }
+
+        links 
+        {
+            "2DRayTracer"
+        }
+        
+        includedirs 
+        {
+            "%{prj.name}/src",
+            "%{IncludeDir.spdlog}",
+            "%{IncludeDir.GLFW}",
+            "%{IncludeDir.Glad}",
+            "%{IncludeDir.glm}",
+            "%{IncludeDir.ImGui}",
+            "C:/Dev/2DRayTracer/2DRayTracer/src"
+        }
+        
+        ------------------------------------------------------------
+        --Windows Specific 
+        filter "system:windows"
+            systemversion "latest"
+            defines { "_CRT_SECURE_NO_WARNINGS" }
+            includedirs { "%{IncludeDir.GLFW}" }
+
+            links 
+            {
+                "2DRayTracer"
+            }
+
+        filter { "system:windows", "configurations:Debug" }
+            defines "RT_DEBUG"
+            buildoptions "/MDd"
+            symbols "On"
+
+        filter { "system:windows", "configurations:Release" }
+            defines "RT_RELEASE"
+            buildoptions "/MD"
+            optimize "On"
+        
+        ------------------------------------------------------------
+        --MacOS Specific
+        filter "system:macosx"
+            kind "WindowedApp"
+
+            libdirs { "/opt/homebrew/lib" }
+
+            links 
+            {
+                "2DRayTracer" 
+            }
+
+            xcodebuildsettings { 
+                GENERATE_INFOPLIST_FILE = "YES",
+                HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
+                USER_HEADER_SEARCH_PATHS = "$(inherited) src vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
+                LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
+                ALWAYS_SEARCH_USER_PATHS = "NO"
+            }
+
+        filter { "system:macosx", "configurations:Debug" }
+            defines "RT_DEBUG"
+            runtime "Debug"
+            symbols "On"
+
+        filter { "system:macosx", "configurations:Release" }
+            defines "RT_RELEASE"
+            runtime "Release"
+            optimize "On"
+

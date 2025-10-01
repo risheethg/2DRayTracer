@@ -1,5 +1,20 @@
 #pragma once
 
+/// DLL Export Import Macro Definitions
+#if defined (_MSC_VER)
+#ifdef BUILD_DLL 
+#define RT_API __declspec(dllexport)
+#else
+#define RT_API __declspec(dllimport)
+#endif
+#elif defined (__APPLE__)
+#ifdef BUILD_DLL
+#define RT_API __attribute__((visibility("default")))
+#else
+#define RT_API
+#endif
+#endif
+
 #include <iostream>
 #include <memory>
 #include <utility>
@@ -21,11 +36,11 @@
 #include <ctime>
 #include <cstdint>
 
-#include "glm/vec2.hpp"
-#include "glm/glm.hpp"
-
 #include "glad/glad.h"
 #include "GLFW/glfw3.h"
+
+#include "glm/vec2.hpp"
+#include "glm/glm.hpp"
 
 #include "Core/Log.h"
 
@@ -34,3 +49,4 @@
 
 using point2 = glm::dvec2;
 using vec2 = glm::dvec2;
+

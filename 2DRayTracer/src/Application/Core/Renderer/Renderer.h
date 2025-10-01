@@ -1,6 +1,14 @@
 #pragma once
 
-class Renderer
+#include "glm/glm.hpp"
+
+#include "RendererBackend/VertexBuffer.h"
+#include "RendererBackend/IndexBuffer.h"
+#include "RendererBackend/VertexAttrib.h"
+#include "Shaders/Shader.h"
+
+
+class RT_API Renderer
 {
 public:
 	Renderer();
@@ -8,7 +16,9 @@ public:
 
 	void Init();
 	void Shutdown();
+    void DrawTriangle(float* vertices, unsigned int dataSize);
 private:
-	unsigned int m_VertexBuffer;
-	
+    unsigned int m_RendererID;
+    unsigned int m_VertexBuffer, m_VertexArrayObject;
+
 };

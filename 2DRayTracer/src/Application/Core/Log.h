@@ -3,22 +3,30 @@
 #include <spdlog/spdlog.h>
 #include <spdlog/fmt/ostr.h>
 
-class Log {
+class RT_API Log {
 public:
 	static void Init();
 
-	inline static std::shared_ptr<spdlog::logger>& GetLogger() { return s_Logger; }
+	inline static std::shared_ptr<spdlog::logger>& GetCoreLogger() { return s_CoreLogger; }
+    inline static std::shared_ptr<spdlog::logger>& GetClientLogger() { return s_ClientLogger; }
 
 private:
-	static std::shared_ptr<spdlog::logger> s_Logger;
+    static std::shared_ptr<spdlog::logger> s_CoreLogger;
+    static std::shared_ptr<spdlog::logger> s_ClientLogger;
 };
 
 /// Logger Macros
-#define LOG_TRACE(...)	Log::GetLogger()->trace(__VA_ARGS__)
-#define LOG_INFO(...)	Log::GetLogger()->info(__VA_ARGS__)
-#define LOG_WARN(...)	Log::GetLogger()->warn(__VA_ARGS__)
-#define LOG_ERROR(...)	Log::GetLogger()->error(__VA_ARGS__)
-#define LOG_FATAL(...)	Log::GetLogger()->fatal(__VA_ARGS__)
+#define LOG_CORE_TRACE(...)	Log::GetCoreLogger()->trace(__VA_ARGS__)
+#define LOG_CORE_INFO(...)	Log::GetCoreLogger()->info(__VA_ARGS__)
+#define LOG_CORE_WARN(...)	Log::GetCoreLogger()->warn(__VA_ARGS__)
+#define LOG_CORE_ERROR(...)	Log::GetCoreLogger()->error(__VA_ARGS__)
+#define LOG_CORE_FATAL(...)	Log::GetCoreLogger()->fatal(__VA_ARGS__)
+
+#define LOG_TRACE(...)	Log::GetClientLogger()->trace(__VA_ARGS__)
+#define LOG_INFO(...)	Log::GetClientLogger()->info(__VA_ARGS__)
+#define LOG_WARN(...)	Log::GetClientLogger()->warn(__VA_ARGS__)
+#define LOG_ERROR(...)	Log::GetClientLogger()->error(__VA_ARGS__)
+#define LOG_FATAL(...)	Log::GetClientLogger()->fatal(__VA_ARGS__)
 
 #ifdef ENABLE_ASSERTS
 
@@ -33,12 +41,19 @@ private:
         #define DEBUG_BREAK() raise(SIGTRAP)
     #endif
 
-    #define ASSERT(x, ...) do { \
+    #define ASSERT_CORE(x, ...) do { \
         if (!(x)) { \
-            LOG_ERROR("Assertion Failed: " __VA_ARGS__); \
+            LOG_CORE_ERROR("Assertion Failed: " __VA_ARGS__); \
             DEBUG_BREAK(); \
         } \
     } while (0)
+
+    #define ASSERT(x, ...) do { \
+            if (!(x)) { \
+                LOG_ERROR("Assertion Failed: " __VA_ARGS__); \
+                DEBUG_BREAK(); \
+            } \
+        } while (0)
 
 #else
     #define ASSERT(x, ...)
