@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Core/Defines.h"
+
 #include "Core/Window/Window.h"
 #include "Core/Layers/Layer.h"
 #include "Core/Layers/LayerStack.h"
@@ -8,11 +10,11 @@
 #include "Core/Events/MouseEvent.h"
 #include "Core/Renderer/Renderer.h"
 
-class Application
+class RT_API Application
 {
 public:
 	Application();
-	~Application();
+	virtual ~Application();
 
 	inline static Application* GetApplication() { return s_Application; }
 	inline Window* GetWindow() { return m_Window.get(); }
