@@ -27,7 +27,7 @@ void Renderer::DrawTriangle(float* vertices, unsigned int dataSize) {
     glGenVertexArrays(1, &vao); LOG_INFO("Generated VAO: {0}", vao);
 
     // Make sure your Shader constructor actually works and logs errors
-    Shader shader("./Users/paripatankar/Documents/2DRayTracer2/2DRayTracer/res/shaders/shader.glsl"); // Assuming this constructor loads, compiles, links, and has error checking
+    Shader shader("2DRayTracer/res/shaders/shader.glsl"); // Assuming this constructor loads, compiles, links, and has error checking
 
     LOG_INFO("Shader program ID: {0}", shader.GetRendererID()); // Add a GetProgramID() method to your Shader class
 
