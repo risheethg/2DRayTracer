@@ -30,7 +30,7 @@ void Renderer::DrawTriangle(float* vertices, unsigned int dataSize) {
     Shader shader("C:/Dev/2DRayTracer/2DRayTracer/res/shaders/shader.glsl");
 #elif defined(__APPLE__)
     /// POPO! Change it to what it is on your laptop 
-    /// Shader shader("2DRayTracer/2DRayTracer/res/shaders/shader.glsl");
+    Shader shader("/Users/paripatankar/Desktop/2DRayTracer/2DRayTracer/res/shaders/shader.glsl");
 #endif
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);

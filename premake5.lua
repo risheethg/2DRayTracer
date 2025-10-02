@@ -1,19 +1,21 @@
 workspace "2DRayTracer"
-    architecture "x64"
+    architecture "x86_64" -- Use x86_64 for better cross-platform token
     startproject "Sandbox"
 
-    configurations 
+    configurations
     {
-        "Debug", 
+        "Debug",
         "Release"
     }
 
+    -- Set architecture for macOS arm64
     filter "system:macosx"
         architecture "arm64"
     filter {}
 
     outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
+    -- Include Directories Table
     IncludeDir = {}
     IncludeDir["GLFW"] = "2DRayTracer/vendor/GLFW/include"
     IncludeDir["Glad"] = "2DRayTracer/vendor/Glad/include"
@@ -21,26 +23,27 @@ workspace "2DRayTracer"
     IncludeDir["ImGui"]  = "2DRayTracer/vendor/imgui"
     IncludeDir["spdlog"] = "2DRayTracer/vendor/spdlog/include"
 
+    -- Include vendor projects
     include "2DRayTracer/vendor/Glad"
-
+    -- For Windows, we include the GLFW project to build it from source
     filter "system:windows"
         include "2DRayTracer/vendor/GLFW"
     filter {}
 
-    -- Main Project
-    project "2DRayTracer"
-        location "2DRayTracer"
-        kind "SharedLib"
-        language "C++"
-        cppdialect "C++20"
-        staticruntime "Off"
+-- Core Engine Project
+project "2DRayTracer"
+    location "2DRayTracer"
+    kind "SharedLib"
+    language "C++"
+    cppdialect "C++20"
+    staticruntime "Off"
 
-        targetdir("bin/" ..outputdir.. "/%{prj.name}")
-        objdir("bin-int/" ..outputdir.. "/%{prj.name}")
+    targetdir ("bin/" .. outputdir .. "/%{prj.name}")
+    objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
-        files 
-        {
-            "%{prj.name}/src/**.h",
+    files
+    {
+       "%{prj.name}/src/**.h",
             "%{prj.name}/src/**.cpp",
             "%{prj.name}/Application/**.h",
             "%{prj.name}/Application/**.cpp",
@@ -49,72 +52,69 @@ workspace "2DRayTracer"
             "%{prj.name}/vendor/imgui/*.cpp",
             "%{prj.name}/vendor/imgui/backends/imgui_impl_glfw.cpp",
             "%{prj.name}/vendor/imgui/backends/imgui_impl_opengl3.cpp"
-        }
+}
 
-        includedirs
-        {
-            "%{prj.name}/src",
-            "%{prj.name}/res",
-            "%{prj.name}/src/Application",
-            "%{IncludeDir.spdlog}",
-            "%{IncludeDir.GLFW}",
-            "%{IncludeDir.Glad}",
-            "%{IncludeDir.glm}",
-            "%{IncludeDir.ImGui}"
-        }
-        
-        links 
-        {
-            "Glad",
-            "GLFW",
-        }
-        
-        defines 
-        {
-            "ENABLE_ASSERTS",
-            "GLFW_INCLUDE_NONE",
-            "BUILD_DLL"
-        }
-        
+    removefiles {
+        "%{prj.name}/vendor/imgui/examples/**.h",
+        "%{prj.name}/vendor/imgui/examples/**.cpp"
+    }
+
+    includedirs
+    {
+        "%{prj.name}/src",
+        "%{IncludeDir.spdlog}",
+        "%{IncludeDir.GLFW}",
+        "%{Include_Glfw}", -- From the included GLFW project if available
+        "%{IncludeDir.Glad}",
+        "%{IncludeDir.glm}",
+        "%{IncludeDir.ImGui}"
+    }
+
+    links
+    {
+        "Glad",
+        "GLFW" -- This will link correctly on Windows due to the included project
+    }
+
+    defines
+    {
+        "BUILD_DLL", -- For exporting symbols from the DLL on Windows
+        "GLFW_INCLUDE_NONE",
+        "ENABLE_ASSERTS"
+    }
+
+    -- PCH setup
+    pchheader "pch.h"
+    pchsource "%{prj.name}/src/pch.cpp"
+
+    -- Windows-specific settings
+    filter "system:windows"
+        systemversion "latest"
+        defines { "_CRT_SECURE_NO_WARNINGS" }
+
         postbuildcommands
         {
-            "{COPY} \"%{cfg.buildtarget.abspath}\" \"../bin/" ..outputdir.. "/Sandbox/\""
+            -- Copy the DLL to the Sandbox executable directory
+            ("{COPY} \"%{cfg.buildtarget.abspath}\" \"../bin/" .. outputdir .. "/Sandbox/\"")
         }
 
-        debugdir "%{wks.location}"
-        ------------------------------------------------------------
-        --Windows Specific 
-        filter "system:windows"
-            systemversion "latest"
-            defines { "_CRT_SECURE_NO_WARNINGS" }
-            includedirs { "%{IncludeDir.GLFW}" }
+    filter { "system:windows", "configurations:Debug" }
+        defines "RT_DEBUG"
+        runtime "Debug"
+        symbols "On"
 
-            -- PCH (Windows style)
-            pchheader "pch.h"
-            pchsource "2DRayTracer/src/Application/pch.cpp"
+    filter { "system:windows", "configurations:Release" }
+        defines "RT_RELEASE"
+        runtime "Release"
+        optimize "On"
 
-           -- include "2DRayTracer/vendor/imgui"
+    -- macOS-specific settings
+    filter "system:macosx"
 
-        filter { "system:windows", "configurations:Debug" }
-            defines "RT_DEBUG"
-            buildoptions "/MDd"
-            symbols "On"
-
-         filter { "system:windows", "configurations:Release" }
-            defines "RT_RELEASE"
-            buildoptions "/MD"
-            optimize "On"
-        
-        ------------------------------------------------------------
-        --MacOS Specific
-        filter "system:macosx"
-            kind "WindowedApp"
-
-            -- PCH (macOS style)
-            pchheader "src/Application/pch.h"
-            pchsource "src/Application/pch.cpp"
-
-            includedirs {
+        -- PCH (macOS style)
+        pchheader "src/Application/pch.h"
+        pchsource "src/Application/pch.cpp"
+        includedirs {
                 "%{prj.name}/vendor/imgui",
                 "%{prj.name}/vendor/Glad/include",
                 "/opt/homebrew/Cellar/glfw/3.4/include",
@@ -134,6 +134,7 @@ workspace "2DRayTracer"
                 "fmt" 
             }
 
+
             xcodebuildsettings { 
                 GENERATE_INFOPLIST_FILE = "YES",
                 HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
@@ -152,29 +153,25 @@ workspace "2DRayTracer"
             runtime "Release"
             optimize "On"
 
-    project "Sandbox"
-        location "Sandbox"
-        architecture "x64"
-        kind "ConsoleApp"
-        language "C++"
-        cppdialect "C++20"
-        staticruntime "Off"
 
-        targetdir("bin/" ..outputdir.. "/%{prj.name}")
-        objdir("bin-int/" ..outputdir.. "%/{prj.name}")
+-- Sandbox Application Project
+project "Sandbox"
+    location "Sandbox"
+    kind "ConsoleApp" -- Will be overridden for macOS
+    language "C++"
+    cppdialect "C++20"
+    staticruntime "Off"
 
-        files 
-        {
-            "%{prj.name}/src/**.h",
-            "%{prj.name}/src/**.cpp",
-        }
+    targetdir ("bin/" .. outputdir .. "/%{prj.name}")
+    objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
-        links 
-        {
-            "2DRayTracer"
-        }
-        
-        includedirs 
+    files
+    {
+        "%{prj.name}/src/**.h",
+        "%{prj.name}/src/**.cpp"
+    }
+
+    includedirs 
         {
             "%{prj.name}/src",
             "%{IncludeDir.spdlog}",
@@ -182,58 +179,61 @@ workspace "2DRayTracer"
             "%{IncludeDir.Glad}",
             "%{IncludeDir.glm}",
             "%{IncludeDir.ImGui}",
-            "C:/Dev/2DRayTracer/2DRayTracer/src"
+            "%{wks.location}/2DRayTracer/src" 
         }
+
+    links
+    {
+        "2DRayTracer"
+    }
+
+    -- Windows-specific settings
+    filter "system:windows"
+        systemversion "latest"
+        defines { "_CRT_SECURE_NO_WARNINGS" }
+
+    filter { "system:windows", "configurations:Debug" }
+        defines "RT_DEBUG"
+        runtime "Debug"
+        symbols "On"
+
+    filter { "system:windows", "configurations:Release" }
+        defines "RT_RELEASE"
+        runtime "Release"
+        optimize "On"
+
+    -- macOS-specific settings
+    filter "system:macosx"
+        kind "WindowedApp" -- Creates a .app bundle
+
+        libdirs { "/opt/homebrew/lib" }
+
+            links {
+                "Cocoa.framework",
+                "IOKit.framework",
+                "OpenGL.framework",
+                "CoreVideo.framework",
+                "spdlog",   -- link spdlog
+                "fmt" 
+            }
         
-        ------------------------------------------------------------
-        --Windows Specific 
-        filter "system:windows"
-            systemversion "latest"
-            defines { "_CRT_SECURE_NO_WARNINGS" }
-            includedirs { "%{IncludeDir.GLFW}" }
+        -- CRITICAL: Set the RPATH for the executable
+        linkoptions { "-rpath @executable_path/../Frameworks" }
+        xcodebuildsettings { 
+            GENERATE_INFOPLIST_FILE = "YES",
+            -- This line now includes ALL necessary vendor paths
+            HEADER_SEARCH_PATHS    = "$(inherited) ../2DRayTracer/vendor/spdlog/include ../2DRayTracer/vendor/Glad/include ../2DRayTracer/vendor/GLFW/include ../2DRayTracer/vendor/glm ../2DRayTracer/vendor/imgui ../2DRayTracer/src",
+            USER_HEADER_SEARCH_PATHS = "$(inherited) ../2DRayTracer/src src",
+            LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
+            ALWAYS_SEARCH_USER_PATHS = "NO"
+     }
 
-            links 
-            {
-                "2DRayTracer"
-            }
+    filter { "system:macosx", "configurations:Debug" }
+        defines "RT_DEBUG"
+        runtime "Debug"
+        symbols "On"
 
-        filter { "system:windows", "configurations:Debug" }
-            defines "RT_DEBUG"
-            buildoptions "/MDd"
-            symbols "On"
-
-        filter { "system:windows", "configurations:Release" }
-            defines "RT_RELEASE"
-            buildoptions "/MD"
-            optimize "On"
-        
-        ------------------------------------------------------------
-        --MacOS Specific
-        filter "system:macosx"
-            kind "WindowedApp"
-
-            libdirs { "/opt/homebrew/lib" }
-
-            links 
-            {
-                "2DRayTracer" 
-            }
-
-            xcodebuildsettings { 
-                GENERATE_INFOPLIST_FILE = "YES",
-                HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
-                USER_HEADER_SEARCH_PATHS = "$(inherited) src vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
-                LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
-                ALWAYS_SEARCH_USER_PATHS = "NO"
-            }
-
-        filter { "system:macosx", "configurations:Debug" }
-            defines "RT_DEBUG"
-            runtime "Debug"
-            symbols "On"
-
-        filter { "system:macosx", "configurations:Release" }
-            defines "RT_RELEASE"
-            runtime "Release"
-            optimize "On"
-
+    filter { "system:macosx", "configurations:Release" }
+        defines "RT_RELEASE"
+        runtime "Release"
+        optimize "On"
