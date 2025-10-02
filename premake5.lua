@@ -83,14 +83,13 @@ project "2DRayTracer"
         "ENABLE_ASSERTS"
     }
 
-    -- PCH setup
-    pchheader "pch.h"
-    pchsource "%{prj.name}/src/pch.cpp"
-
     -- Windows-specific settings
     filter "system:windows"
         systemversion "latest"
         defines { "_CRT_SECURE_NO_WARNINGS" }
+        
+        pchheader "pch.h"
+        pchsource "2DRayTracer/src/Application/pch.cpp"
 
         postbuildcommands
         {
