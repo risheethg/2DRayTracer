@@ -15,8 +15,8 @@ class RT_API Application
 public:
 	Application();
 	virtual ~Application();
+	inline static Application& GetApplication() { return *s_Application; }
 
-	inline static Application* GetApplication() { return s_Application; }
 	inline Window* GetWindow() { return m_Window.get(); }
 	void Init();
 	void Shutdown();
