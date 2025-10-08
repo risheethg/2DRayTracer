@@ -26,7 +26,7 @@ public:
     // main data container
     struct SimulationScene {
         std::string name;
-        Vector2D listenerPosition;
+        Vector2D ListenerPosition;
         std::vector<Wall> walls;
         std::vector<SourceAgent> agents;
     };

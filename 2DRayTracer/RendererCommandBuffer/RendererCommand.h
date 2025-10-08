@@ -6,16 +6,20 @@
 //
 //It is common command buffer
 #pragma once
-#include "Vector2D"
+#include "Vectors.h"
 
 struct IRendererCommand{
     virtual ~IRendererCommand()=default;
 };
 
 struct DrawLineCommand: public IRendererCommand{
-    Vector2D start,end;
+    Vector::Vector2D start,end;
+    DrawLineCommand(const Vector::Vector2D& s, const Vector::Vector2D& e)
+            : start(s), end(e) {}
 };
 struct DrawCircleCommand: public IRendererCommand{
-    Vector2D centre;
-    float radius; 
+    Vector::Vector2D centre;
+    float radius;
+    DrawCircleCommand(const Vector::Vector2D& c, float r)
+            : centre(c), radius(r) {}
 };

@@ -14,7 +14,7 @@ Vector::SimulationScene SceneLoader::loadFromFile(const std::string& filepath) {
     
     // 1. Open, read, and parse the file
     std::ifstream file(filepath);
-    json data = json::parse(file);
+    nlohmann::json data = nlohmann::json::parse(file);
     
     // 2. Populate scene name
     scene.name = data["name"];
@@ -39,7 +39,7 @@ Vector::SimulationScene SceneLoader::loadFromFile(const std::string& filepath) {
     }
     
     // 5. Populate the listener position
-    scene.listenerPosition = { data["listener"]["position"][0], data["listener"]["position"][1] };
+    scene.ListenerPosition = { data["listener"]["position"][0], data["listener"]["position"][1] };
     
     return scene;
 };
