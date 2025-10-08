@@ -5,7 +5,7 @@
 //  Created by Pari Patankar on 08/10/25.
 //
 
-#pragme once
+#pragma once
 #include "RendererCommand.h"
 #include <vector>
 #include <memory>
