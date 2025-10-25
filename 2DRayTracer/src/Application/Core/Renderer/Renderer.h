@@ -21,5 +21,4 @@ public:
 private:
     unsigned int m_RendererID;
     unsigned int m_VertexBuffer, m_VertexArrayObject;
-
 };
