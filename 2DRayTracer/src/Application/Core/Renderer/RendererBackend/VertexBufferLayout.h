@@ -22,7 +22,7 @@ public:
 		
 	template<typename T>
 	void Push(unsigned int count) {
-		MERCURY_CORE_ASSERT(false);
+		ASSERT_CORE(false);
 	}
 		
 	template<>

@@ -4,8 +4,8 @@
 
 #include "RendererBackend/VertexBuffer.h"
 #include "RendererBackend/IndexBuffer.h"
-#include "RendererBackend/VertexAttrib.h"
-#include "RendererBackend/Shaders/Shader.h"
+#include "RendererBackend/VertexArray.h"
+#include "Shaders/Shader.h"
 
 
 class RT_API Renderer
@@ -17,8 +17,8 @@ public:
 	void Init();
 	void Shutdown();
     void DrawTriangle(float* vertices, unsigned int dataSize);
-	void DrawCircle(float radius);
+	void DrawCircle(float radius, unsigned int num_of_segments);
 private:
     unsigned int m_RendererID;
-    unsigned int m_VertexBuffer, m_VertexArrayObject;
+    unsigned int m_VertexBuffer, m_VertexArrayObject, m_IndexBuffer;
 };

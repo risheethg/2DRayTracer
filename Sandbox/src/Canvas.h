@@ -25,7 +25,8 @@ public:
     };
 
     void OnUpdate() {
-        m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
+        //m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
+        m_CanvasRenderer->DrawCircle(0.5f, 10);
     }
 private:
     Renderer* m_CanvasRenderer;
