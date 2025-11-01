@@ -170,6 +170,7 @@ project "Sandbox"
         {
             "%{prj.name}/src",
             "%{IncludeDir.spdlog}",
+            "%{wks.location}/Core/src", 
             "%{IncludeDir.GLFW}",
             "%{IncludeDir.Glad}",
             "%{IncludeDir.glm}",

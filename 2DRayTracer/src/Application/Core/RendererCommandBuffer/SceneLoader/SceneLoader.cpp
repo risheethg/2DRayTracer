@@ -9,6 +9,7 @@
 #include <nlohmann/json.hpp>
 #include <fstream>
 
+
 Vector::SimulationScene SceneLoader::loadFromFile(const std::string& filepath) {
     Vector::SimulationScene scene;
     

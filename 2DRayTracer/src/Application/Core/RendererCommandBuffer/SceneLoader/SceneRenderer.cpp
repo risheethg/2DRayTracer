@@ -9,6 +9,7 @@
 #include "Vectors.h"
 #include "SceneRenderer.h"
 #include "RendererCommandBuffer.h"
+#include "RendererCommand.h"
 
 class SceneRender {
 public:

@@ -2,6 +2,9 @@
 
 #include "Engine.h"
 
+#include "backends/imgui_impl_glfw.h"
+#include "backends/imgui_impl_opengl3.h"
+
 ///TEMP
 float vertices[] = {
         -0.5f, -0.5f, 0.0f, // Bottom-left
@@ -27,7 +30,18 @@ public:
     void OnUpdate() {
         //m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
         m_CanvasRenderer->DrawCircle(0.5f, 10);
+        m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
     }
+    
+    void OnImGuiRender() override {
+        ImGui_ImplOpenGL3_NewFrame();
+        ImGui_ImplGlfw_NewFrame();
+        ImGui::NewFrame();
+        ImGui::ShowDemoWindow();
+        ImGui::Render();
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+    }
+    
 private:
     Renderer* m_CanvasRenderer;
 };

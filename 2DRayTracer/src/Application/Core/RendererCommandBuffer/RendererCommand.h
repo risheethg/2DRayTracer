@@ -23,3 +23,6 @@ struct DrawCircleCommand: public IRendererCommand{
     DrawCircleCommand(const Vector::Vector2D& c, float r)
             : centre(c), radius(r) {}
 };
+
+
+DrawLineCommand A(Vector::Vector2D(2,10), Vector::Vector2D(5,9));
