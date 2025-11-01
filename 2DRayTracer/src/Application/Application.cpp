@@ -2,6 +2,8 @@
 
 #include "Application.h"
 
+#include "Input.h"
+
 #define BIND_EVENT_FN(x) std::bind(&Application::x, this, std::placeholders::_1)
 
 
@@ -22,25 +24,39 @@ void Application::Init() {
 	LOG_CORE_WARN("Initializing Application...");
 	m_Window = std::make_unique<Window>();
 	m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
-
-	for (Layer* layer : m_LayerStack) 
-		layer->OnAttach();
+    
+    m_ImGuiLayer = std::make_unique<ImGuiLayer>();
+    m_ImGuiLayer->OnAttach();
+    for (Layer* layer : m_LayerStack)
+        layer->OnAttach();
+    
 }
 
 void Application::Shutdown() {
 	for (Layer* layer : m_LayerStack)
 		layer->OnDetach();
+    m_ImGuiLayer->OnDetach();
 }
 
 void Application::Run() {
 	while (m_Running) {
 		///////////////////////
 		//// Temp OpenGL Commands
-		glClearColor(0.5f, 0.7f, 0.5f, 1.0f);
+        float colorB = 0.0;
+        if(Input::IsButtonPressed(GLFW_KEY_W)) {
+            colorB = 1.0;
+        }
+		glClearColor(0.5f, 0.7f, colorB, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		///////////////////////
+        ///
+        ///
         for (Layer* layer : m_LayerStack)
 			layer->OnUpdate();
+
+        for (Layer* layer : m_LayerStack)
+            layer->OnImGuiRender();
+        
 		m_Window->OnUpdate();
 	}
 }
@@ -73,8 +89,8 @@ bool Application::OnCloseEvent(WindowCloseEvent& event) {
 }
 
 bool Application::OnWindowResizeEvent(WindowResizeEvent& event) {
-	GetWindow()->SetWidth(event.GetWidth());
-	GetWindow()->SetHeight(event.GetHeight());
+	GetWindow().SetWidth(event.GetWidth());
+	GetWindow().SetHeight(event.GetHeight());
 	return true;
 }
 
