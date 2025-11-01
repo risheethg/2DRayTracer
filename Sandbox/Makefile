@@ -28,7 +28,7 @@ ifeq ($(origin AR), default)
   AR = ar
 endif
 RESCOMP = windres
-INCLUDES += -Isrc -I../2DRayTracer/vendor/spdlog/include -I../2DRayTracer/vendor/GLFW/include -I../2DRayTracer/vendor/Glad/include -I../2DRayTracer/vendor/glm -I../2DRayTracer/vendor/imgui -I../2DRayTracer/src
+INCLUDES += -Isrc -I../2DRayTracer/vendor/spdlog/include -I../Core/src -I../2DRayTracer/vendor/GLFW/include -I../2DRayTracer/vendor/Glad/include -I../2DRayTracer/vendor/glm -I../2DRayTracer/vendor/imgui -I../2DRayTracer/src
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
