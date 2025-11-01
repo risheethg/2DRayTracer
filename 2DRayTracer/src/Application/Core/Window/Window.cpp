@@ -1,7 +1,11 @@
 #include "pch.h"
 #include "Window.h"
 
+#include "Input.h"
+
 static bool s_GLFWInitialized = false;
+
+Input* Input::s_Instance = new Input();
 
 Window::Window(const WindowProperties& windowProps) {
 	Init(windowProps);

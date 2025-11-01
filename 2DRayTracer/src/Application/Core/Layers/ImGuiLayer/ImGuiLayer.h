@@ -5,12 +5,13 @@
 class RT_API ImGuiLayer : public Layer
 {
 public:
-	ImGuiLayer(const std::string& name);
+	ImGuiLayer(const std::string& name = "ImGui Renderer");
 	~ImGuiLayer();
 
-	void OnAttach();
-	void OnDetach();
-	void OnUpdate();
+	void OnAttach() override;
+	void OnDetach() override;
+	void OnUpdate() override;
+    
 	void OnEvent(Event& event) override;
 private:
 };
