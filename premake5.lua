@@ -1,5 +1,5 @@
 workspace "2DRayTracer"
-    architecture "x86_64" -- Use x86_64 for better cross-platform token
+    architecture "x64" 
     startproject "Sandbox"
 
     configurations
@@ -8,14 +8,12 @@ workspace "2DRayTracer"
         "Release"
     }
 
-    -- Set architecture for macOS arm64
     filter "system:macosx"
         architecture "arm64"
     filter {}
 
     outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
-    -- Include Directories Table
     IncludeDir = {}
     IncludeDir["GLFW"] = "2DRayTracer/vendor/GLFW/include"
     IncludeDir["Glad"] = "2DRayTracer/vendor/Glad/include"
@@ -23,9 +21,8 @@ workspace "2DRayTracer"
     IncludeDir["ImGui"]  = "2DRayTracer/vendor/imgui"
     IncludeDir["spdlog"] = "2DRayTracer/vendor/spdlog/include"
 
-    -- Include vendor projects
     include "2DRayTracer/vendor/Glad"
-    -- For Windows, we include the GLFW project to build it from source
+
     filter "system:windows"
         include "2DRayTracer/vendor/GLFW"
     filter {}
@@ -43,28 +40,24 @@ project "2DRayTracer"
 
     files
     {
-       "%{prj.name}/src/**.h",
-            "%{prj.name}/src/**.cpp",
-            "%{prj.name}/Application/**.h",
-            "%{prj.name}/Application/**.cpp",
-            "%{prj.name}/vendor/glm/glm/*.hpp",
-            "%{prj.name}/vendor/glm/glm/*.inl",
-            "%{prj.name}/vendor/imgui/*.cpp",
-            "%{prj.name}/vendor/imgui/backends/imgui_impl_glfw.cpp",
-            "%{prj.name}/vendor/imgui/backends/imgui_impl_opengl3.cpp"
-}
-
-    removefiles {
-        "%{prj.name}/vendor/imgui/examples/**.h",
-        "%{prj.name}/vendor/imgui/examples/**.cpp"
+        "%{prj.name}/src/**.h",
+        "%{prj.name}/src/**.cpp",
+        "%{prj.name}/Application/**.h",
+        "%{prj.name}/Application/**.cpp",
+        "%{prj.name}/vendor/glm/glm/*.hpp",
+        "%{prj.name}/vendor/glm/glm/*.inl",
+        "%{prj.name}/vendor/imgui/*.cpp",
+        "%{prj.name}/vendor/imgui/backends/imgui_impl_glfw.cpp",
+        "%{prj.name}/vendor/imgui/backends/imgui_impl_opengl3.cpp"
     }
 
     includedirs
     {
         "%{prj.name}/src",
+        "%{prj.name}/src/Application",
         "%{IncludeDir.spdlog}",
         "%{IncludeDir.GLFW}",
-        "%{Include_Glfw}", -- From the included GLFW project if available
+        "%{Include_Glfw}", 
         "%{IncludeDir.Glad}",
         "%{IncludeDir.glm}",
         "%{IncludeDir.ImGui}"
@@ -73,12 +66,12 @@ project "2DRayTracer"
     links
     {
         "Glad",
-        "GLFW" -- This will link correctly on Windows due to the included project
+        "GLFW"
     }
 
     defines
     {
-        "BUILD_DLL", -- For exporting symbols from the DLL on Windows
+        "BUILD_DLL", 
         "GLFW_INCLUDE_NONE",
         "ENABLE_ASSERTS"
     }
@@ -93,7 +86,6 @@ project "2DRayTracer"
 
         postbuildcommands
         {
-            -- Copy the DLL to the Sandbox executable directory
             ("{COPY} \"%{cfg.buildtarget.abspath}\" \"../bin/" .. outputdir .. "/Sandbox/\"")
         }
 
@@ -113,34 +105,38 @@ project "2DRayTracer"
         -- PCH (macOS style)
         pchheader "src/Application/pch.h"
         pchsource "src/Application/pch.cpp"
-        includedirs {
-                "%{prj.name}/vendor/imgui",
-                "%{prj.name}/vendor/Glad/include",
-                "/opt/homebrew/Cellar/glfw/3.4/include",
-                "/opt/homebrew/include"
-            }
-            sysincludedirs { "/opt/homebrew/include" } 
-            buildoptions { "-I/opt/homebrew/include" }
-            
-            libdirs { "/opt/homebrew/lib" }
 
-            links {
-                "Cocoa.framework",
-                "IOKit.framework",
-                "OpenGL.framework",
-                "CoreVideo.framework",
-                "spdlog",   -- link spdlog
-                "fmt" 
-            }
+        includedirs 
+        {
+            "%{prj.name}/vendor/imgui",
+            "%{prj.name}/vendor/Glad/include",
+            "/opt/homebrew/Cellar/glfw/3.4/include",
+            "/opt/homebrew/include"
+        }
 
+        sysincludedirs { "/opt/homebrew/include" } 
+        buildoptions { "-I/opt/homebrew/include" }
+        
+        libdirs { "/opt/homebrew/lib" }
 
-            xcodebuildsettings { 
-                GENERATE_INFOPLIST_FILE = "YES",
-                HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
-                USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Application vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
-                LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
-                ALWAYS_SEARCH_USER_PATHS = "NO"
-            }
+        links 
+        {
+            "Cocoa.framework",
+            "IOKit.framework",
+            "OpenGL.framework",
+            "CoreVideo.framework",
+            "spdlog",   -- link spdlog
+            "fmt" 
+        }
+
+        xcodebuildsettings 
+        { 
+            GENERATE_INFOPLIST_FILE = "YES",
+            HEADER_SEARCH_PATHS    = "$(inherited) /opt/homebrew/include",
+            USER_HEADER_SEARCH_PATHS = "$(inherited) src src/Application vendor/GLFW/include vendor/glm vendor/Glad/include vendor/imgui",
+            LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",
+            ALWAYS_SEARCH_USER_PATHS = "NO"
+        }
 
         filter { "system:macosx", "configurations:Debug" }
             defines "RT_DEBUG"
@@ -213,15 +209,14 @@ project "Sandbox"
                 "IOKit.framework",
                 "OpenGL.framework",
                 "CoreVideo.framework",
-                "spdlog",   -- link spdlog
+                "spdlog",  
                 "fmt" 
             }
         
-        -- CRITICAL: Set the RPATH for the executable
+        -- Set the RPATH for the executable
         linkoptions { "-rpath @executable_path/../Frameworks" }
         xcodebuildsettings { 
             GENERATE_INFOPLIST_FILE = "YES",
-            -- This line now includes ALL necessary vendor paths
             HEADER_SEARCH_PATHS    = "$(inherited) ../2DRayTracer/vendor/spdlog/include ../2DRayTracer/vendor/Glad/include ../2DRayTracer/vendor/GLFW/include ../2DRayTracer/vendor/glm ../2DRayTracer/vendor/imgui ../2DRayTracer/src",
             USER_HEADER_SEARCH_PATHS = "$(inherited) ../2DRayTracer/src src",
             LIBRARY_SEARCH_PATHS   = "$(inherited) /opt/homebrew/lib",

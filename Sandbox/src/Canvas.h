@@ -27,7 +27,9 @@ public:
         delete m_CanvasRenderer;
     };
 
-    void OnUpdate()  override {
+    void OnUpdate() {
+        //m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
+        m_CanvasRenderer->DrawCircle(0.5f, 10);
         m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
     }
     
