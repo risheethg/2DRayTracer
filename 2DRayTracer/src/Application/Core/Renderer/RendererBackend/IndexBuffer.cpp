@@ -15,7 +15,7 @@ IndexBuffer::IndexBuffer(const void* data, unsigned int count) : m_count(count) 
 IndexBuffer::~IndexBuffer(){
     glDeleteBuffers(1, &m_RendererID);
 }
-void IndexBuffer::Bind() const{
+void IndexBuffer::Bind() const {
     glBindBuffer(GL_ARRAY_BUFFER, m_RendererID);
 }
 void IndexBuffer::Unbind() const{

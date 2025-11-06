@@ -8,21 +8,21 @@
 #include "Shader.h"
 #include "glm/gtc/type_ptr.hpp"
 
-Shader::Shader(const std::string& filepath){
-    ShaderSource source=ParseShader(filepath);
-    m_RendererID=CreateShader(source.VertexSource, source.FragmentSource);
-    
+Shader::Shader(const std::string& filepath) {
+    ShaderSource source = ParseShader(filepath);
+    m_RendererID = CreateShader(source.VertexSource, source.FragmentSource);
+
 }
-Shader::~Shader(){
+Shader::~Shader() {
     glDeleteProgram(m_RendererID);
 }
-void Shader::Bind() const{
+void Shader::Bind() const {
     glUseProgram(m_RendererID);
-    
+
 }
-void Shader::Unbind() const{
+void Shader::Unbind() const {
     glUseProgram(0);
-    
+
 }
 
 ShaderSource Shader::ParseShader(const std::string& filepath)
@@ -30,11 +30,11 @@ ShaderSource Shader::ParseShader(const std::string& filepath)
     std::ifstream stream(filepath);
     std::string line;
     std::stringstream ss[2];
-    
+
     enum class ShaderType {
-                NONE = -1, VERTEX = 0, FRAGMENT = 1
+        NONE = -1, VERTEX = 0, FRAGMENT = 1
     };
-    
+
     ShaderType type = ShaderType::NONE;
 
     while (getline(stream, line))
@@ -76,7 +76,8 @@ unsigned int Shader::CompileShader(unsigned int type, const std::string& source)
             char* log = (char*)alloca(sizeof(char) * length);
             glGetShaderInfoLog(id, length, NULL, log); // Pass NULL for length to glGetShaderInfoLog
             LOG_CORE_ERROR("{0} Shader Error Log : {1}\n", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment", log);
-        } else {
+        }
+        else {
             LOG_CORE_ERROR("{0} Shader Error Log: (No info log available)\n", (type == GL_VERTEX_SHADER) ? "Vertex" : "Fragment");
         }
 
@@ -114,7 +115,8 @@ unsigned int Shader::CreateShader(const std::string& vertexShader, const std::st
             char* message = (char*)alloca(length * sizeof(char));
             glGetProgramInfoLog(programID, length, NULL, message);
             LOG_CORE_ERROR("Program Link Error Log: {0}", message);
-        } else {
+        }
+        else {
             LOG_CORE_ERROR("Program Link Error Log: (No info log available)\n");
         }
         glDeleteProgram(programID);
@@ -134,7 +136,8 @@ unsigned int Shader::CreateShader(const std::string& vertexShader, const std::st
             char* message = (char*)alloca(length * sizeof(char));
             glGetProgramInfoLog(programID, length, NULL, message);
             LOG_CORE_ERROR("Program Validation Error Log: {0}", message);
-        } else {
+        }
+        else {
             LOG_CORE_ERROR("Program Validation Error Log: (No info log available)\n");
         }
         // Note: Validation failure isn't always fatal, but it's a strong hint of issues.
@@ -168,5 +171,4 @@ void Shader::SetVec3(const std::string& name, glm::vec3 value) const
 {
     glUniform3fv(glGetUniformLocation(m_RendererID, name.c_str()), 1, glm::value_ptr(value));
 }
-
 

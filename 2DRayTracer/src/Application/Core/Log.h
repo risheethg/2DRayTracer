@@ -56,5 +56,6 @@ private:
         } while (0)
 
 #else
+    #define ASSERT_CORE(x, ...)
     #define ASSERT(x, ...)
 #endif
