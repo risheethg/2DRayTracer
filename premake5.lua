@@ -31,7 +31,7 @@ workspace "2DRayTracer"
 -- Core Engine Project
 project "2DRayTracer"
     location "2DRayTracer"
-    kind "SharedLib"
+    kind "StaticLib"
     language "C++"
     cppdialect "C++20"
     staticruntime "Off"

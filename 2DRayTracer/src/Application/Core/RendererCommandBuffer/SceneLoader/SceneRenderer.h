@@ -6,7 +6,7 @@
 //
 #pragma once
 
-class RT_API SceneRenderer{
+class  SceneRenderer{
 public:
     struct DrawLineCommand {
         Vector::Vector2D start, end;

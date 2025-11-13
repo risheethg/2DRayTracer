@@ -13,6 +13,5 @@
 
 #include "Application/Core/Layers/Layer.h"
 #include "Application/Core/Layers/LayerStack.h"
-#include "Application/Core/Layers/ImGuiLayer/ImGuiLayer.h"
-
+#include "Application/Core/Layers/ImGui/ImGuiLayer.h"
 #include "Application/Core/Renderer/Renderer.h"

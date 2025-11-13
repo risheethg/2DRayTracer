@@ -2,7 +2,7 @@
 
 #include "Application/Core/Events/Event.h"
 
-class RT_API Layer {
+class Layer {
 public:
 	Layer(const std::string& name = "Layer");
 	~Layer();

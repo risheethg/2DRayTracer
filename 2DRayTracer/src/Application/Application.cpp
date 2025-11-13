@@ -24,18 +24,24 @@ void Application::Init() {
 	LOG_CORE_WARN("Initializing Application...");
 	m_Window = std::make_unique<Window>();
 	m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
+  
+	ImGuiLayer::Init();
+  
+    for (Layer* layer : m_LayerStack)
+        layer->OnAttach();
     
     m_ImGuiLayer = std::make_unique<ImGuiLayer>();
     m_ImGuiLayer->OnAttach();
     for (Layer* layer : m_LayerStack)
         layer->OnAttach();
-    
+ 
 }
 
 void Application::Shutdown() {
 	for (Layer* layer : m_LayerStack)
 		layer->OnDetach();
-    m_ImGuiLayer->OnDetach();
+  
+	ImGuiLayer::Shutdown();
 }
 
 void Application::Run() {
@@ -49,14 +55,13 @@ void Application::Run() {
 		glClearColor(0.5f, 0.7f, colorB, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		///////////////////////
-        ///
-        ///
-        for (Layer* layer : m_LayerStack)
+    
+		for (Layer* layer : m_LayerStack)
 			layer->OnUpdate();
-
-        for (Layer* layer : m_LayerStack)
-            layer->OnImGuiRender();
-        
+    
+		for (Layer* layer : m_LayerStack)
+			ImGuiLayer::OnUpdate(layer, &Layer::OnImGuiRender);
+    
 		m_Window->OnUpdate();
 	}
 }

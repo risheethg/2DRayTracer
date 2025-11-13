@@ -7,8 +7,7 @@
 #include "RendererBackend/VertexArray.h"
 #include "Shaders/Shader.h"
 
-
-class RT_API Renderer
+class  Renderer
 {
 public:
 	Renderer();

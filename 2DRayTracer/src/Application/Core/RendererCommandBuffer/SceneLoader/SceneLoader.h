@@ -8,7 +8,7 @@
 #include "Vectors.h"
 #include <string>
 
-class RT_API SceneLoader{
+class  SceneLoader{
 public:
     static Vector::SimulationScene loadFromFile(const std::string& filepath);
 };
