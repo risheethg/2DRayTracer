@@ -3,7 +3,11 @@
 #include <spdlog/spdlog.h>
 #include <spdlog/fmt/ostr.h>
 
+<<<<<<< Updated upstream
 class Log {
+=======
+class  Log {
+>>>>>>> Stashed changes
 public:
 	static void Init();
 

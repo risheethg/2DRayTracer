@@ -26,6 +26,7 @@ workspace "2DRayTracer"
         include "2DRayTracer/vendor/GLFW"
     filter {}
 
+<<<<<<< Updated upstream
     -- Main Project
     project "2DRayTracer"
         location "2DRayTracer"
@@ -33,6 +34,15 @@ workspace "2DRayTracer"
         language "C++"
         cppdialect "C++20"
         staticruntime "Off"
+=======
+-- Core Engine Project
+project "2DRayTracer"
+    location "2DRayTracer"
+    kind "StaticLib"
+    language "C++"
+    cppdialect "C++20"
+    staticruntime "Off"
+>>>>>>> Stashed changes
 
         targetdir("bin/" ..outputdir.. "/%{prj.name}")
         objdir("/bin-int" ..outputdir.. "%{prj.name}")

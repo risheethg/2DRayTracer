@@ -41,7 +41,11 @@ enum EventCategory
 #endif
 
 #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override { return category; }
+<<<<<<< Updated upstream
 class Event
+=======
+class  Event
+>>>>>>> Stashed changes
 {
     friend class EventDispatcher;
 public:

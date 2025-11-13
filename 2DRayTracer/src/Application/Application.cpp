@@ -22,16 +22,28 @@ void Application::Init() {
 	LOG_WARN("Initializing Application...");
 	m_Window = std::make_unique<Window>();
 	m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
+<<<<<<< Updated upstream
 
 	//ImGuiLayer
 	m_LayerStack.PushOverlay(new ImGuiLayer("ImGuiLayer"));
 	for (Layer* layer : m_LayerStack)
 		layer->OnAttach();
+=======
+ 
+	ImGuiLayer::Init();
+
+    for (Layer* layer : m_LayerStack)
+        layer->OnAttach();
+>>>>>>> Stashed changes
 }
 
 void Application::Shutdown() {
 	for (Layer* layer : m_LayerStack)
 		layer->OnDetach();
+<<<<<<< Updated upstream
+=======
+	ImGuiLayer::Shutdown();
+>>>>>>> Stashed changes
 }
 
 void Application::Run() {
@@ -41,8 +53,18 @@ void Application::Run() {
 		glClearColor(0.5f, 0.7f, 0.5f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		///////////////////////
+<<<<<<< Updated upstream
 		for (Layer* layer : m_LayerStack)
 			layer->OnUpdate();
+=======
+
+        for (Layer* layer : m_LayerStack)
+			layer->OnUpdate();
+
+		for (Layer* layer : m_LayerStack)
+			ImGuiLayer::OnUpdate(layer, &Layer::OnImGuiRender);
+        
+>>>>>>> Stashed changes
 		m_Window->OnUpdate();
 	}
 }

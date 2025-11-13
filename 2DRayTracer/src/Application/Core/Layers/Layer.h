@@ -2,7 +2,11 @@
 
 #include "Application/Core/Events/Event.h"
 
+<<<<<<< Updated upstream
 class Layer {
+=======
+class  Layer {
+>>>>>>> Stashed changes
 public:
 	Layer(const std::string& name = "Layer");
 	~Layer();

@@ -2,7 +2,11 @@
 
 #include "Layer.h"
 
+<<<<<<< Updated upstream
 class LayerStack
+=======
+class  LayerStack
+>>>>>>> Stashed changes
 {
 public:
 	LayerStack();
