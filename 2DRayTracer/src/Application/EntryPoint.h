@@ -1,0 +1,13 @@
+#include "Application/Application.h"
+
+extern Application* CreateApplication();
+
+///////////////////////////////////////
+//////////// Entry Point /////////////
+/////////////////////////////////////
+int main() {
+	Application* app = CreateApplication();
+	app->Run();
+	delete app;
+}
+///////////////////////////////

@@ -1,8 +1,5 @@
 #pragma once
 
-<<<<<<< Updated upstream
-class Renderer
-=======
 #include "glm/glm.hpp"
 
 #include "RendererBackend/VertexBuffer.h"
@@ -10,9 +7,7 @@ class Renderer
 #include "RendererBackend/VertexArray.h"
 #include "Shaders/Shader.h"
 
-
 class  Renderer
->>>>>>> Stashed changes
 {
 public:
 	Renderer();
@@ -20,7 +15,9 @@ public:
 
 	void Init();
 	void Shutdown();
+    void DrawTriangle(float* vertices, unsigned int dataSize);
+	void DrawCircle(float radius, unsigned int num_of_segments);
 private:
-	unsigned int m_VertexBuffer;
-	
+    unsigned int m_RendererID;
+    unsigned int m_VertexBuffer, m_VertexArrayObject, m_IndexBuffer;
 };

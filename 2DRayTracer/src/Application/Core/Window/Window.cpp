@@ -1,7 +1,11 @@
 #include "pch.h"
 #include "Window.h"
 
+#include "Application/Core/Input.h"
+
 static bool s_GLFWInitialized = false;
+
+Input* Input::s_Instance = new Input();
 
 Window::Window(const WindowProperties& windowProps) {
 	Init(windowProps);
@@ -12,14 +16,14 @@ Window::~Window() {
 }
 
 void Window::Init(const WindowProperties& windowProps) {
-	LOG_INFO("Creating a window with properties : {0} {1} {2}", windowProps.Width, windowProps.Height, windowProps.Title);
+	LOG_CORE_INFO("Creating a window with properties : {0} {1} {2}", windowProps.Width, windowProps.Height, windowProps.Title);
 	m_Data.Title = windowProps.Title;
 	m_Data.Width = windowProps.Width;
 	m_Data.Height = windowProps.Height;
 
 	if (!s_GLFWInitialized) {
 		int success = glfwInit();
-		ASSERT(success, "Failed to initialize GLFW");
+		ASSERT_CORE(success, "Failed to initialize GLFW");
 		s_GLFWInitialized = true;
 	}
 	
@@ -35,9 +39,8 @@ void Window::Init(const WindowProperties& windowProps) {
 	glfwSetWindowUserPointer(m_Window, &m_Data);
 
 	int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
-	ASSERT(status, "Failed to initialize GLAD!");
-
-	LOG_INFO("Window Created Successfuly!");
+	ASSERT_CORE(status, "Failed to initialize GLAD!");
+	LOG_CORE_INFO("Window Created Successfuly!");
 
 	glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window) {
 			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
