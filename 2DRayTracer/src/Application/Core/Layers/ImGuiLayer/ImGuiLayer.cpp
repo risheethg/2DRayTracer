@@ -27,11 +27,8 @@ void ImGuiLayer::OnAttach()
 	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // IF using Docking Branch
 
 	// Setup Platform/Renderer backends
-<<<<<<< HEAD
-	ImGui_ImplGlfw_InitForOpenGL(Application::GetApplication().GetWindow()->GetGLFWWindow(), true);          // Second param install_callback=true will install GLFW callbacks and chain to existing ones.
-=======
 	ImGui_ImplGlfw_InitForOpenGL(Application::GetApplication().GetWindow().GetGLFWWindow(), true);          // Second param install_callback=true will install GLFW callbacks and chain to existing ones.
->>>>>>> main
+
 	ImGui_ImplOpenGL3_Init();
 }
 

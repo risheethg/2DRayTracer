@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "Window.h"
 
-#include "Input.h"
+#include "Application/Core/Input.h"
 
 static bool s_GLFWInitialized = false;
 
