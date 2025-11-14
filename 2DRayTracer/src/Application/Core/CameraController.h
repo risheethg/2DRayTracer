@@ -13,7 +13,7 @@ struct CameraProps {
 	float CameraSensitivity;
 	
 	CameraProps(glm::vec3 position = glm::vec3(0.0f, 0.0f, 5.0f), glm::vec3 direction = glm::vec3(0.0f, 0.0f, -1.0f), glm::vec3 worldUp = glm::vec3(0.0f, 1.0f, 0.0f),
-		float rotation = 0.0f, float fov = 45.0f, float cameraSpeed = 5.0f, float cameraSensitivity = 2.0f)
+		float rotation = 0.0f, float fov = 45.0f, float cameraSpeed = 100.0f, float cameraSensitivity = 2.0f)
 		:Position(position), Direction(direction), WorldUp(worldUp), Rotation(rotation), FOV(fov), CameraSpeed(cameraSpeed), CameraSensitivity(cameraSensitivity) {
 	};
 };

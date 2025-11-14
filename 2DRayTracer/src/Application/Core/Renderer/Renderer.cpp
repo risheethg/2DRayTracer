@@ -15,7 +15,7 @@ Renderer::~Renderer() {
 }
 
 void Renderer::Init() {
-
+    m_ModelMatrix = glm::mat4(1.0f); // Temp
 }
 
 void Renderer::Shutdown() {
@@ -27,9 +27,7 @@ void Renderer::DrawTriangle(float* vertices, unsigned int dataSize, const Camera
     float height = (float)Application::GetApplication().GetWindow().GetHeight();
 
     m_ProjectionMatrix = glm::ortho(0.0f, width, 0.0f, height, -1.0f, 100.0f);
-    m_ModelMatrix = glm::mat4(1.0f); // Temp
-    m_ModelMatrix = glm::translate(m_ModelMatrix, glm::vec3(width / 2.0f, height / 2.0f, 0.0f));
-    m_ModelMatrix = glm::scale(m_ModelMatrix, glm::vec3(200.0f, 200.0f, 1.0f));
+
 
 
     glGenBuffers(1, &m_VertexBuffer);
@@ -66,7 +64,7 @@ void Renderer::DrawCircle(float radius, unsigned int num_of_segments, const Came
     float width = (float)Application::GetApplication().GetWindow().GetWidth();
     float height = (float)Application::GetApplication().GetWindow().GetHeight();
 
-    m_ProjectionMatrix = glm::ortho(0.0f, width, 0.0f, height, -1.0f, 100.0f);
+    m_ProjectionMatrix = glm::perspective(45.0f, width / height, 1.0f, 100.0f);
     m_ModelMatrix = glm::mat4(1.0f); // Temp
     m_ModelMatrix = glm::translate(m_ModelMatrix, glm::vec3(width / 2.0f, height / 2.0f, 0.0f));
     m_ModelMatrix = glm::scale(m_ModelMatrix, glm::vec3(200.0f, 200.0f, 1.0f));

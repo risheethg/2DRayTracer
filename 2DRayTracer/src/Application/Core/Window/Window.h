@@ -28,10 +28,10 @@ public:
 
 	inline GLFWwindow* GetGLFWWindow() const { return m_Window; }
 
-	inline unsigned int GetWidth() const { return m_Width; }
-	inline unsigned int GetHeight() const { return m_Height; }
-	inline void SetWidth(int width) { m_Width = (unsigned int)width; }
-	inline void SetHeight(int height) { m_Height = (unsigned int)height; }
+	inline unsigned int GetWidth() const { return m_Data.Width; }
+	inline unsigned int GetHeight() const { return m_Data.Height; }
+	inline void SetWidth(int width) { m_Data.Width = (unsigned int)width; }
+	inline void SetHeight(int height) { m_Data.Height = (unsigned int)height; }
 
 	inline void SetEventCallback(const EventCallbackFn& callback) { m_Data.EventCallback = callback; }
 
@@ -42,8 +42,6 @@ private:
 	void Shutdown();
 
 private:
-	unsigned int m_Height, m_Width;
-
 	GLFWwindow* m_Window;
 
 	struct WindowData {

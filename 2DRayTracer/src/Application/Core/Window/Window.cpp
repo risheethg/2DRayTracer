@@ -42,6 +42,8 @@ void Window::Init(const WindowProperties& windowProps) {
 	ASSERT_CORE(status, "Failed to initialize GLAD!");
 	LOG_CORE_INFO("Window Created Successfuly!");
 
+	glDisable(GL_DEPTH_TEST);
+
 	glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window) {
 			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 			WindowCloseEvent e;
