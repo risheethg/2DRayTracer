@@ -40,6 +40,11 @@ void Application::Shutdown() {
 
 void Application::Run() {
 	while (m_Running) {
+		//Timestep (Delta Time) calculation
+		float time = Window::GetGLFWTime();
+		Timestep timestep = time - m_LastFrameTime;
+		m_LastFrameTime = time;
+
 		///////////////////////
 		//// Temp OpenGL Commands
         float colorB = 0.0;
@@ -51,7 +56,7 @@ void Application::Run() {
 		///////////////////////
     
 		for (Layer* layer : m_LayerStack)
-			layer->OnUpdate();
+			layer->OnUpdate(timestep);
     
 		for (Layer* layer : m_LayerStack)
 			ImGuiLayer::OnUpdate(layer, &Layer::OnImGuiRender);
