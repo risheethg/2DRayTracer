@@ -34,7 +34,7 @@ public:
     }
     
     void OnImGuiRender() override {
-        ImGui::ShowDemoWindow();
+        ImGui::Button("hello!");
     }
     
 private:
