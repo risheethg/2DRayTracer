@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Application/Core/Events/Event.h"
+#include "Application/Core/Timestep.h"
 
 class Layer {
 public:
@@ -9,7 +10,7 @@ public:
 	
 	virtual void OnAttach();
 	virtual void OnDetach();
-	virtual void OnUpdate();
+	virtual void OnUpdate(Timestep ts);
 	virtual void OnEvent(Event& event);
 
     virtual void OnImGuiRender();

@@ -34,6 +34,9 @@ public:
 	inline void SetHeight(int height) { m_Height = (unsigned int)height; }
 
 	inline void SetEventCallback(const EventCallbackFn& callback) { m_Data.EventCallback = callback; }
+
+	static float GetGLFWTime() { return (float)glfwGetTime(); }
+
 private:
 	void Init(const WindowProperties& windowProps);
 	void Shutdown();
