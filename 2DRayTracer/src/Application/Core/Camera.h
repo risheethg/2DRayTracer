@@ -10,6 +10,7 @@ public:
 
 	inline glm::vec3 GetPosition() const { return m_Position; }
 	inline glm::vec3 GetDirection() const { return m_Direction; }
+	inline glm::vec3 GetUp() const { return m_Up; }
 	inline const glm::mat4& GetViewMatrix() const { return m_ViewMatrix; }
 	inline float GetFOV() const { return m_FOV; }
 

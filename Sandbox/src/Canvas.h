@@ -27,10 +27,11 @@ public:
         delete m_CanvasRenderer;
     };
 
-    void OnUpdate() {
+    void OnUpdate(Timestep ts) override {
         //m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
-        m_CanvasRenderer->DrawCircle(0.5f, 10);
-        m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
+        m_CameraController.OnUpdate(ts);
+        m_CanvasRenderer->DrawCircle(0.5f, 10, m_CameraController.GetCamera());
+        m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices), m_CameraController.GetCamera());
     }
     
     void OnImGuiRender() override {
@@ -39,4 +40,5 @@ public:
     
 private:
     Renderer* m_CanvasRenderer;
+    CameraController m_CameraController;
 };

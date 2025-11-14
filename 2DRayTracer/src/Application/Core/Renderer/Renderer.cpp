@@ -2,6 +2,8 @@
 
 #include "Renderer.h"
 
+#include "Application/Application.h"
+
 static bool s_GLFWInitialized = false;
 
 Renderer::Renderer() {
@@ -20,7 +22,16 @@ void Renderer::Shutdown() {
 }
 
 
-void Renderer::DrawTriangle(float* vertices, unsigned int dataSize) {
+void Renderer::DrawTriangle(float* vertices, unsigned int dataSize, const Camera& camera) {
+    float width = (float)Application::GetApplication().GetWindow().GetWidth();
+    float height = (float)Application::GetApplication().GetWindow().GetHeight();
+
+    m_ProjectionMatrix = glm::ortho(0.0f, width, 0.0f, height, -1.0f, 100.0f);
+    m_ModelMatrix = glm::mat4(1.0f); // Temp
+    m_ModelMatrix = glm::translate(m_ModelMatrix, glm::vec3(width / 2.0f, height / 2.0f, 0.0f));
+    m_ModelMatrix = glm::scale(m_ModelMatrix, glm::vec3(200.0f, 200.0f, 1.0f));
+
+
     glGenBuffers(1, &m_VertexBuffer);
     glGenVertexArrays(1, &m_VertexArrayObject); 
 
@@ -38,6 +49,10 @@ void Renderer::DrawTriangle(float* vertices, unsigned int dataSize) {
     glEnableVertexAttribArray(0);
 
     shader.Bind(); 
+    shader.SetMat4("u_Projection", m_ProjectionMatrix);
+    glm::mat4 viewmat = camera.GetViewMatrix();
+    shader.SetMat4("u_View", viewmat);
+    shader.SetMat4("u_Model", m_ModelMatrix);
     glDrawArrays(GL_TRIANGLES, 0, 3); 
     shader.Unbind(); 
 
@@ -47,7 +62,15 @@ void Renderer::DrawTriangle(float* vertices, unsigned int dataSize) {
     glDeleteVertexArrays(1, &m_VertexArrayObject);
 }
 
-void Renderer::DrawCircle(float radius, unsigned int num_of_segments) {
+void Renderer::DrawCircle(float radius, unsigned int num_of_segments, const Camera& camera) {
+    float width = (float)Application::GetApplication().GetWindow().GetWidth();
+    float height = (float)Application::GetApplication().GetWindow().GetHeight();
+
+    m_ProjectionMatrix = glm::ortho(0.0f, width, 0.0f, height, -1.0f, 100.0f);
+    m_ModelMatrix = glm::mat4(1.0f); // Temp
+    m_ModelMatrix = glm::translate(m_ModelMatrix, glm::vec3(width / 2.0f, height / 2.0f, 0.0f));
+    m_ModelMatrix = glm::scale(m_ModelMatrix, glm::vec3(200.0f, 200.0f, 1.0f));
+
     glm::fvec2 center = glm::fvec2(0.0f, 0.0f); //temp center
     
     std::vector<float> vertices;
@@ -79,6 +102,10 @@ void Renderer::DrawCircle(float radius, unsigned int num_of_segments) {
     glEnableVertexAttribArray(0);
 
     shader.Bind();
+    shader.SetMat4("u_Projection", m_ProjectionMatrix);
+    glm::mat4 viewmat = camera.GetViewMatrix();
+    shader.SetMat4("u_View", viewmat);
+    shader.SetMat4("u_Model", m_ModelMatrix);
     glDrawArrays(GL_TRIANGLE_FAN, 0, num_of_segments + 2);
     shader.Unbind();
 
