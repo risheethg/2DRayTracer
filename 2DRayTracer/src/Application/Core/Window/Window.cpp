@@ -82,7 +82,32 @@ void Window::Init(const WindowProperties& windowProps) {
 		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 		WindowResizeEvent e(width, height);
 		data.EventCallback(e);
+		glViewport(0, 0, width, height);
 	});
+
+	glfwSetKeyCallback(m_Window, [](GLFWwindow* window, int key, int scancode, int action, int mods) {
+		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+		switch (action) {
+		case GLFW_PRESS:
+		{
+			KeyPressedEvent e(scancode);
+			data.EventCallback(e);
+			break;
+		}
+		case GLFW_RELEASE:
+		{
+			KeyReleasedEvent e(scancode);
+			data.EventCallback(e);
+			break;
+		}
+		case GLFW_REPEAT:
+		{
+			KeyRepeatEvent e(scancode);
+			data.EventCallback(e);
+			break;
+		}
+		}
+		});
 }
 
 void Window::Shutdown() {

@@ -29,12 +29,6 @@ void Application::Init() {
   
     for (Layer* layer : m_LayerStack)
         layer->OnAttach();
-    
-    m_ImGuiLayer = std::make_unique<ImGuiLayer>();
-    m_ImGuiLayer->OnAttach();
-    for (Layer* layer : m_LayerStack)
-        layer->OnAttach();
- 
 }
 
 void Application::Shutdown() {
@@ -49,7 +43,7 @@ void Application::Run() {
 		///////////////////////
 		//// Temp OpenGL Commands
         float colorB = 0.0;
-        if(Input::IsButtonPressed(GLFW_KEY_W)) {
+        if(Input::IsKeyPressed(GLFW_KEY_W)) {
             colorB = 1.0;
         }
 		glClearColor(0.5f, 0.7f, colorB, 1.0f);

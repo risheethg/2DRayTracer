@@ -2,6 +2,7 @@
 
 #include "Application/Core/Events/Event.h"
 #include "Application/Core/Events/MouseEvent.h"
+#include "Application/Core/Events/KeyEvent.h"
 #include "Application/Core/Events/ApplicationEvent.h"
 
 struct WindowProperties {
