@@ -42,6 +42,8 @@ void Window::Init(const WindowProperties& windowProps) {
 	ASSERT_CORE(status, "Failed to initialize GLAD!");
 	LOG_CORE_INFO("Window Created Successfuly!");
 
+	glDisable(GL_DEPTH_TEST);
+
 	glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window) {
 			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 			WindowCloseEvent e;
@@ -72,19 +74,6 @@ void Window::Init(const WindowProperties& windowProps) {
 			}
 	});
 
-	glfwSetScrollCallback(m_Window, [](GLFWwindow* window, double xoffset, double yoffset) {
-		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
-		MouseScrolledEvent e(xoffset, yoffset);
-		data.EventCallback(e);
-	});
-
-	glfwSetWindowSizeCallback(m_Window, [](GLFWwindow* window, int width, int height) {
-		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
-		WindowResizeEvent e(width, height);
-		data.EventCallback(e);
-		glViewport(0, 0, width, height);
-	});
-
 	glfwSetKeyCallback(m_Window, [](GLFWwindow* window, int key, int scancode, int action, int mods) {
 		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 		switch (action) {
@@ -108,6 +97,19 @@ void Window::Init(const WindowProperties& windowProps) {
 		}
 		}
 		});
+
+	glfwSetScrollCallback(m_Window, [](GLFWwindow* window, double xoffset, double yoffset) {
+		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+		MouseScrolledEvent e(xoffset, yoffset);
+		data.EventCallback(e);
+	});
+
+	glfwSetWindowSizeCallback(m_Window, [](GLFWwindow* window, int width, int height) {
+		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+		WindowResizeEvent e(width, height);
+		data.EventCallback(e);
+		glViewport(0, 0, width, height);
+	});
 }
 
 void Window::Shutdown() {

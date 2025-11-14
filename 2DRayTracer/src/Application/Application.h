@@ -8,6 +8,7 @@
 #include "Core/Events/ApplicationEvent.h"
 #include "Core/Events/MouseEvent.h"
 #include "Core/Renderer/Renderer.h"
+#include "Core/Timestep.h"
 
 
 class  Application
@@ -36,4 +37,5 @@ private:
 	bool m_Running = true;
 	std::unique_ptr<Window> m_Window;
 	static Application* s_Application;
+	float m_LastFrameTime;
 };
