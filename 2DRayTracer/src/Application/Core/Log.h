@@ -3,7 +3,7 @@
 #include <spdlog/spdlog.h>
 #include <spdlog/fmt/ostr.h>
 
-class RT_API Log {
+class Log {
 public:
 	static void Init();
 

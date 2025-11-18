@@ -2,8 +2,7 @@
 
 #include "Layer.h"
 
-class RT_API LayerStack
-{
+class LayerStack {
 public:
 	LayerStack();
 	~LayerStack();

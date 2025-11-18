@@ -14,11 +14,11 @@ void Layer::OnAttach() {
 
 }
 
-void Layer::OnDetach()
-{
+void Layer::OnDetach() {
+
 }
 
-void Layer::OnUpdate() {
+void Layer::OnUpdate(Timestep ts) {
 
 }
 

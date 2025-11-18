@@ -20,6 +20,7 @@ workspace "2DRayTracer"
     IncludeDir["glm"]  = "2DRayTracer/vendor/glm"
     IncludeDir["ImGui"]  = "2DRayTracer/vendor/imgui"
     IncludeDir["spdlog"] = "2DRayTracer/vendor/spdlog/include"
+    IncludeDir["stbi_image"] = "2DRayTracer/vendor/stb_image"
 
     include "2DRayTracer/vendor/Glad"
 
@@ -30,7 +31,7 @@ workspace "2DRayTracer"
 -- Core Engine Project
 project "2DRayTracer"
     location "2DRayTracer"
-    kind "SharedLib"
+    kind "StaticLib"
     language "C++"
     cppdialect "C++20"
     staticruntime "Off"
@@ -60,7 +61,8 @@ project "2DRayTracer"
         "%{Include_Glfw}", 
         "%{IncludeDir.Glad}",
         "%{IncludeDir.glm}",
-        "%{IncludeDir.ImGui}"
+        "%{IncludeDir.ImGui}",
+        "%{IncludeDir.stbi_image}"
     }
 
     links
@@ -175,6 +177,7 @@ project "Sandbox"
             "%{IncludeDir.Glad}",
             "%{IncludeDir.glm}",
             "%{IncludeDir.ImGui}",
+            "%{IncludeDir.stbi_image}",
             "%{wks.location}/2DRayTracer/src" 
         }
 

@@ -2,7 +2,7 @@
 
 #include "Application.h"
 
-#include "Input.h"
+#include "Application/Core/Input.h"
 
 #define BIND_EVENT_FN(x) std::bind(&Application::x, this, std::placeholders::_1)
 
@@ -24,39 +24,43 @@ void Application::Init() {
 	LOG_CORE_WARN("Initializing Application...");
 	m_Window = std::make_unique<Window>();
 	m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
-    
-    m_ImGuiLayer = std::make_unique<ImGuiLayer>();
-    m_ImGuiLayer->OnAttach();
+  
+	ImGuiLayer::Init();
+  
     for (Layer* layer : m_LayerStack)
         layer->OnAttach();
-    
 }
 
 void Application::Shutdown() {
 	for (Layer* layer : m_LayerStack)
 		layer->OnDetach();
-    m_ImGuiLayer->OnDetach();
+  
+	ImGuiLayer::Shutdown();
 }
 
 void Application::Run() {
 	while (m_Running) {
+		//Timestep (Delta Time) calculation
+		float time = Window::GetGLFWTime();
+		Timestep timestep = time - m_LastFrameTime;
+		m_LastFrameTime = time;
+
 		///////////////////////
 		//// Temp OpenGL Commands
         float colorB = 0.0;
-        if(Input::IsButtonPressed(GLFW_KEY_W)) {
+        if(Input::IsKeyPressed(GLFW_KEY_W)) {
             colorB = 1.0;
         }
 		glClearColor(0.5f, 0.7f, colorB, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		///////////////////////
-        ///
-        ///
-        for (Layer* layer : m_LayerStack)
-			layer->OnUpdate();
-
-        for (Layer* layer : m_LayerStack)
-            layer->OnImGuiRender();
-        
+    
+		for (Layer* layer : m_LayerStack)
+			layer->OnUpdate(timestep);
+    
+		for (Layer* layer : m_LayerStack)
+			ImGuiLayer::OnUpdate(layer, &Layer::OnImGuiRender);
+    
 		m_Window->OnUpdate();
 	}
 }

@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "Window.h"
 
-#include "Input.h"
+#include "Application/Core/Input.h"
 
 static bool s_GLFWInitialized = false;
 
@@ -42,6 +42,8 @@ void Window::Init(const WindowProperties& windowProps) {
 	ASSERT_CORE(status, "Failed to initialize GLAD!");
 	LOG_CORE_INFO("Window Created Successfuly!");
 
+	glDisable(GL_DEPTH_TEST);
+
 	glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window) {
 			WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 			WindowCloseEvent e;
@@ -72,6 +74,30 @@ void Window::Init(const WindowProperties& windowProps) {
 			}
 	});
 
+	glfwSetKeyCallback(m_Window, [](GLFWwindow* window, int key, int scancode, int action, int mods) {
+		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+		switch (action) {
+		case GLFW_PRESS:
+		{
+			KeyPressedEvent e(scancode);
+			data.EventCallback(e);
+			break;
+		}
+		case GLFW_RELEASE:
+		{
+			KeyReleasedEvent e(scancode);
+			data.EventCallback(e);
+			break;
+		}
+		case GLFW_REPEAT:
+		{
+			KeyRepeatEvent e(scancode);
+			data.EventCallback(e);
+			break;
+		}
+		}
+		});
+
 	glfwSetScrollCallback(m_Window, [](GLFWwindow* window, double xoffset, double yoffset) {
 		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 		MouseScrolledEvent e(xoffset, yoffset);
@@ -82,6 +108,7 @@ void Window::Init(const WindowProperties& windowProps) {
 		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 		WindowResizeEvent e(width, height);
 		data.EventCallback(e);
+		glViewport(0, 0, width, height);
 	});
 }
 

@@ -6,7 +6,7 @@
 #include "backends/imgui_impl_opengl3.h"
 
 ///TEMP
-float vertices[] = {
+static float vertices[] = {
         -0.5f, -0.5f, 0.0f, // Bottom-left
          0.5f, -0.5f, 0.0f, // Bottom-right
          0.0f,  0.5f, 0.0f  // Top
@@ -21,27 +21,25 @@ public:
         : Layer("Demo Canvas Layer")
     {
         m_CanvasRenderer = new Renderer();
+        m_CameraController = new CameraController();
     };
     ~Canvas() 
     {
         delete m_CanvasRenderer;
+        delete m_CameraController;
     };
 
-    void OnUpdate() {
-        //m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
-        m_CanvasRenderer->DrawCircle(0.5f, 10);
-        m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices));
+    void OnUpdate(Timestep ts) override {
+        m_CanvasRenderer->DrawCircle(0.5f, 10, m_CameraController->GetCamera());
+        m_CanvasRenderer->DrawTriangle(vertices, sizeof(vertices), m_CameraController->GetCamera());
+        m_CameraController->OnUpdate(ts);
     }
     
-    void OnImGuiRender() override {
-        ImGui_ImplOpenGL3_NewFrame();
-        ImGui_ImplGlfw_NewFrame();
-        ImGui::NewFrame();
-        ImGui::ShowDemoWindow();
-        ImGui::Render();
-        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+    void OnImGuiRender() override {     
+        ImGui::Button("hello!");
     }
     
 private:
     Renderer* m_CanvasRenderer;
+    CameraController* m_CameraController;
 };

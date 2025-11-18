@@ -14,8 +14,8 @@ enum class EventType
 {
     None=0,
     WindowClose, WindowResize, WindowFocus, WindowLostFocus, WindowMoved,
-    MouseButtonPressed, MouseButtonReleased, MouseMoved, MouseScrolled
-        
+    MouseButtonPressed, MouseButtonReleased, MouseMoved, MouseScrolled,
+    KeyPressed, KeyReleased, KeyRepeat
 };
 
 enum EventCategory
@@ -24,7 +24,8 @@ enum EventCategory
     EventCategoryApplication = BIT(0),
     EventCategoryInput =       BIT(1),
     EventCategoryMouse =       BIT(2),
-    EventCategoryMouseButton = BIT(3)
+    EventCategoryMouseButton = BIT(3),
+    EventCategoryKeyboard =    BIT(4)
 };
 
 //The Macro events used in other class so that we dont need to call them each time
@@ -41,7 +42,8 @@ enum EventCategory
 #endif
 
 #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override { return category; }
-class RT_API Event
+
+class Event
 {
     friend class EventDispatcher;
 public:
