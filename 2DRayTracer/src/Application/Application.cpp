@@ -24,7 +24,7 @@ void Application::Init() {
 	LOG_CORE_WARN("Initializing Application...");
 	m_Window = std::make_unique<Window>();
 	m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
-  
+	m_Scene = std::make_unique<Scene>();
 	ImGuiLayer::Init();
   
     for (Layer* layer : m_LayerStack)
@@ -55,6 +55,9 @@ void Application::Run() {
 		glClear(GL_COLOR_BUFFER_BIT);
 		///////////////////////
     
+		m_Scene->OnUpdate(timestep);
+		m_Scene->OnRender();
+
 		for (Layer* layer : m_LayerStack)
 			layer->OnUpdate(timestep);
     

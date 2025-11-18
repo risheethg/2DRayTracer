@@ -8,6 +8,19 @@
 #include "Scene.h"
 #include <vector>
 
+
+void Scene::OnUpdate(Timestep ts) {
+    for (auto agent : m_allAgents) {
+        agent->OnUpdate(ts);
+    }
+}
+
+void Scene::OnRender(Timestep ts) {
+    for (auto agent : m_allAgents) {
+        agent->OnRender(ts);
+    }
+}
+
 // --- Add Methods (for the Loader) ---
 
 void Scene::addWall(const glm::vec2& p1, const glm::vec2& p2) {

@@ -14,4 +14,10 @@ public:
     enum Type {WALL, SOURCE, LISTENER};
     virtual ~IAgent()=default;
     virtual Type getAgentType() const=0;
+
+    virtual void SubmitDrawCommand() = 0;
+
+private:
+    glm::vec3 m_Position;
+    glm::mat4 m_Model;
 };

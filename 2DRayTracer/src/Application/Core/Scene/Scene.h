@@ -6,12 +6,11 @@
 //
 
 #pragma once
-#include "Agent.h"
-#include "Wall.h"
-#include "Source.h"
-#include "Listener.h"
-#include <vector>
-#include <memory>
+#include "Application/Core/Agents/Agent.h"
+#include "Application/Core/Agents/Listener.h"
+#include "Application/Core/Agents/Wall.h"
+#include "Application/Core/Agents/Source.h"
+#include "Application/Core/Timestep.h"
 
 class Scene
 {
@@ -19,6 +18,8 @@ public:
     Scene() = default; // Default constructor
     
     // --- Methods for the SceneLoader to use ---
+
+    void OnUpdate(Timestep ts);
 
     // Add methods create the agent and store it in our polymorphic list
     void addWall(const glm::vec2& p1, const glm::vec2& p2);
@@ -28,12 +29,12 @@ public:
     // --- Methods for the Ray Tracer to use ---
 
     // Get ALL agents for polymorphic operations (like ray intersections)
-    const std::vector<std::unique_ptr<IAgent>>& getAllAgents() const {
+    const std::vector<IAgent*>& getAllAgents() const {
         return m_allAgents;
     }
     
-    // Getters for specific types. These will filter the main list.
-    // Note: They return pointers, as the Scene owns the objects.
+    //// Getters for specific types. These will filter the main list.
+    //// Note: They return pointers, as the Scene owns the objects.
     std::vector<const Wall*> getWalls() const;
     std::vector<const SoundSource*> getSources() const;
     const Listener* getListener() const; // Assuming only one listener
@@ -41,5 +42,5 @@ public:
 private:
     // This is the ONLY list we need. It's the "single source of truth".
     // It owns all the agent objects.
-    std::vector<std::unique_ptr<IAgent>> m_allAgents;
+    std::vector<IAgent*> m_allAgents;
 };

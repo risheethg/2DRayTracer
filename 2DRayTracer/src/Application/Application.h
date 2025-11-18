@@ -9,12 +9,11 @@
 #include "Core/Events/MouseEvent.h"
 #include "Core/Renderer/Renderer.h"
 #include "Core/Timestep.h"
+#include "Core/Scene/Scene.h"
 
 
 class  Application
 {
-	
-
 public:
 	Application();
 	virtual ~Application();
@@ -36,6 +35,8 @@ private:
 	LayerStack m_LayerStack;
 	bool m_Running = true;
 	std::unique_ptr<Window> m_Window;
+	std::unique_ptr<Scene> m_Scene; // Temp
 	static Application* s_Application;
 	float m_LastFrameTime;
+	
 };
