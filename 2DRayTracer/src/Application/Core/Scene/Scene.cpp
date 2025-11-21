@@ -8,7 +8,7 @@
 #include "Scene.h"
 #include <vector>
 
-
+/// TODO: Look into ticks per second and implement the OnUpdate function that way.
 void Scene::OnUpdate(Timestep ts) {
     for (auto agent : m_allAgents) {
         agent->OnUpdate(ts);

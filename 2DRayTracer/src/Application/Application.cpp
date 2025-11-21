@@ -46,17 +46,13 @@ void Application::Run() {
 		m_LastFrameTime = time;
 
 		///////////////////////
-		//// Temp OpenGL Commands
-        float colorB = 0.0;
-        if(Input::IsKeyPressed(GLFW_KEY_W)) {
-            colorB = 1.0;
-        }
-		glClearColor(0.5f, 0.7f, colorB, 1.0f);
+		//// Temp OpenGL Command
+		glClearColor(0.7f, 0.2f, 0.8f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		///////////////////////
     
-		m_Scene->OnUpdate(timestep);
-		m_Scene->OnRender();
+		/*m_Scene->OnUpdate(timestep);
+		m_Scene->OnRender();*/
 
 		for (Layer* layer : m_LayerStack)
 			layer->OnUpdate(timestep);

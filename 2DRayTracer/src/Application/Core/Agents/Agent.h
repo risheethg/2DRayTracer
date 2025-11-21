@@ -16,8 +16,9 @@ public:
     virtual Type getAgentType() const=0;
 
     virtual void SubmitDrawCommand() = 0;
+    virtual void OnUpdate() = 0;
 
 private:
     glm::vec3 m_Position;
-    glm::mat4 m_Model;
+    glm::mat4 m_ModelMatrix;
 };

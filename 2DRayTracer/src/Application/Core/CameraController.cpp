@@ -32,14 +32,6 @@ void CameraController::OnUpdate(Timestep ts) {
 		m_CurrentCameraPosition.x += m_CameraSpeed * ts;
 	}
 
-	// Scroll control code
-	if (Input::IsKeyPressed(GLFW_KEY_Q)) {
-		m_CurrentCameraPosition.z -= m_CameraSpeed * ts;
-	}
-	if (Input::IsKeyPressed(GLFW_KEY_E)) {
-		m_CurrentCameraPosition.z += m_CameraSpeed * ts;
-	}
-
 	//LOG_CORE_TRACE("Camera Controller has updated Camera position \n\tPosition : [{0}, {1}, {2}]", m_Camera->GetPosition().x, m_Camera->GetPosition().y, m_Camera->GetPosition().z);
 	m_Camera->SetPosition(m_CurrentCameraPosition);
 }
