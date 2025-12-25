@@ -1,29 +1,24 @@
 #pragma once
 
-#include "Application/Core/Renderer/RendererBackend/Texture.h"
-
-struct DrawCommand {
-	
-	Texture& Texture;
-	glm::mat4 ModelMatrix;
-};
+#include "Application/Core/Renderer/RenderCommand.h"
 
 class RenderCommandBuffer
 {
 public:
-	void Init();
-	void Shutdown();
+	 RenderCommandBuffer();
+	 ~RenderCommandBuffer();
 
-	void SubmitCommand();
+	static void Init();
+	static void Shutdown();
+
+	static void SubmitCommand(RenderCommand& renderCommand);
 private:
-	void SwapBuffers();
-	void Flush();
-
+	static void SwapBuffers();
+	static void Flush();
+	static void FlushReadBuffer();
+	static void FlushWriteBuffer();
 private:
-	std::vector<DrawCommand> m_PBuffer;
-	std::vector<DrawCommand> m_SBuffer;
-	std::vector<DrawCommand>* m_ReadBuffer, m_WriteBuffer;
-
+	static std::vector<RenderCommand> m_BufferA, m_BufferB, *m_ReadBuffer, *m_WriteBuffer;
 	static RenderCommandBuffer* s_Instance;
 };
 
