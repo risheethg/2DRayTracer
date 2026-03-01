@@ -7,7 +7,7 @@
 #include "RendererBackend/VertexBuffer.h"
 #include "RendererBackend/IndexBuffer.h"
 #include "RendererBackend/VertexArray.h"
-#include "Shaders/Shader.h"
+#include "RendererBackend/Shader.h"
 
 class  Renderer
 {
@@ -19,6 +19,7 @@ public:
 	void Shutdown();
 	void DrawTriangle(float* vertices, unsigned int dataSize, const Camera& camera); //Temporary
 	void DrawCircle(float radius, unsigned int num_of_segments, const Camera& camera); //Temporary
+	void DrawQuad();
 private:
     unsigned int m_RendererID;
     unsigned int m_VertexBuffer, m_VertexArrayObject, m_IndexBuffer;
