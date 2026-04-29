@@ -54,6 +54,10 @@ void Application::Run() {
 		/*m_Scene->OnUpdate(timestep);
 		m_Scene->OnRender();*/
 
+		if (m_Scene) {
+			m_Scene->Update(timestep, m_RenderCommandBuffer);
+		}
+
 		for (Layer* layer : m_LayerStack)
 			layer->OnUpdate(timestep);
     

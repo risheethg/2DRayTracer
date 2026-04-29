@@ -9,10 +9,10 @@
 #include "pch.h"
 #include "Agent.h"
 
-class Listener: public IAgent
+class Listener: public Agent
 {
 public:
-    glm::vec2 position;
-    IAgent::Type getAgentType() const override{return IAgent::LISTENER;}
+    Agent::Type getAgentType() const override{return Agent::LISTENER;}
+    /// More class based stuff.
 };
 

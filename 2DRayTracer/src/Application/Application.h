@@ -10,6 +10,7 @@
 #include "Core/Renderer/Renderer.h"
 #include "Core/Timestep.h"
 #include "Core/Scene/Scene.h"
+#include "Core/Renderer/RenderCommandBuffer.h"
 
 
 class  Application
@@ -36,6 +37,7 @@ private:
 	bool m_Running = true;
 	std::unique_ptr<Window> m_Window;
 	std::unique_ptr<Scene> m_Scene; // Temp
+	RenderCommandBuffer m_RenderCommandBuffer;
 	static Application* s_Application;
 	float m_LastFrameTime;
 	

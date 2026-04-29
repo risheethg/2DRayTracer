@@ -10,10 +10,14 @@
 #include "Agent.h"
 
 
-class SoundSource: public IAgent
+class SoundSource: public Agent
 {
 public:
-    glm::vec2 position;
-    int numRays = 360;
-    IAgent::Type getAgentType() const override{return IAgent::SOURCE;}
+    Agent::Type getAgentType() const override{return Agent::SOURCE;}
+
+    inline unsigned int GetRays() const { return m_Rays; }
+    inline void SetRays(const int rays) { m_Rays = rays; }
+
+private:
+    unsigned int m_Rays = 360;
 };

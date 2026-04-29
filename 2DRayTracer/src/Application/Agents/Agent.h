@@ -6,19 +6,32 @@
 //
 
 #pragma once
-#include "pch.h"
+#include "Primitives/TransformComponent.h"
+#include "Primitives/VisualComponent.h"
 
-class IAgent
+class Agent
 {
 public:
     enum Type {WALL, SOURCE, LISTENER};
-    virtual ~IAgent()=default;
-    virtual Type getAgentType() const=0;
+    Agent() : m_Id(++s_NextId) {}
+    virtual ~Agent()=default;
+    virtual Type getAgentType() const = 0;
 
-    virtual void SubmitDrawCommand() = 0;
-    virtual void OnUpdate() = 0;
+    virtual unsigned int GetID() const { return m_Id; }
+    void SetID(unsigned int id) {
+        m_Id = id;
+        if (id >= s_NextId) {
+            s_NextId = id + 1;
+        }
+    }
 
-private:
-    glm::vec3 m_Position;
-    glm::mat4 m_ModelMatrix;
+    virtual TransformComponent& GetTransformComponent() { return m_TransformComponent; }
+    virtual const TransformComponent& GetTransformComponent() const { return m_TransformComponent; }
+    virtual VisualComponent& GetVisualComponent() { return m_VisualComponent; }
+    virtual const VisualComponent& GetVisualComponent() const { return m_VisualComponent; }
+protected:
+    TransformComponent m_TransformComponent;
+    VisualComponent m_VisualComponent;
+    unsigned int m_Id;
+    inline static unsigned int s_NextId = 0;
 };

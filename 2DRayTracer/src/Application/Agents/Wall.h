@@ -9,14 +9,18 @@
 #include "pch.h"
 #include "Agent.h"
 
-class Wall: public IAgent
+class Wall: public Agent
 {
 public:
-    glm::vec2 pointA;
-    glm::vec2 pointB;
-    
-    // A helper method might be useful for the simulation later
-    glm::vec2 getNormal() const;
-    
-    IAgent::Type getAgentType() const override{return IAgent::WALL;}
+    Agent::Type getAgentType() const override{ return Agent::WALL; }
+
+    inline const glm::vec3& GetPointA() const { return m_PointA; }
+    inline const glm::vec3& GetPointB() const { return m_PointB; }
+    inline void SetPoints(const glm::vec3& pointA, const glm::vec3& pointB) {
+        m_PointA = pointA;
+        m_PointB = pointB;
+    }
+private:
+    glm::vec3 m_PointA;
+    glm::vec3 m_PointB;
 };
